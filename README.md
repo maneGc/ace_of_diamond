@@ -10,16 +10,16 @@
 
 Simulador estocástico en C que mide **qué tan inusual fue una temporada histórica de jonrones** en la MLB. Para cada temporada simula un millón de temporadas posibles del jugador con el método de Monte Carlo y compara lo que de verdad pegó contra esa distribución.
 
-<p align="center"><img src="docs/graficas/iconicas_ranking.png" alt="Ranking de anomalías de 15 temporadas icónicas con el modelo completo" width="800"></p>
+<p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Temporadas simuladas de Barry Bonds 2001 contra sus 73 HR reales" width="640"></p>
 
-*Qué tan rara fue cada temporada icónica según el modelo completo: cuanto más larga la barra, más improbable era pegar tantos jonrones.*
+*Un millón de temporadas simuladas de Barry Bonds en 2001. El modelo esperaba 43.9 HR (línea negra); pegó 73 (línea azul).*
 
 ## Contenido
 
 1. [La pregunta](#la-pregunta)
 2. [El modelo, capa por capa](#el-modelo-capa-por-capa)
 3. [¿Cada capa acerca el modelo a la realidad?](#cada-capa-acerca-el-modelo-a-la-realidad)
-4. [Resultado: las temporadas icónicas](#resultado-las-temporadas-icónicas)
+4. [Temporadas para probar](#temporadas-para-probar)
 5. [Cómo ejecutarlo](#cómo-ejecutarlo) · [Linux](#linux) · [Windows](#windows)
 6. [Cómo usar el modelo, paso a paso](#cómo-usar-el-modelo-paso-a-paso)
 7. [Problemas comunes](#problemas-comunes)
@@ -115,36 +115,31 @@ Para probarlo, `comparar.c` toma **las 7 144 temporadas de regulares** (300+ tur
 
 Aun sabiendo el talento exacto, la pura suerte de los turnos deja un error de unos 3.1 HR. Lo que queda entre 4.44 y 3.1 es del propio jugador (lesiones, cambios en su swing, rachas), que ninguna de estas variables captura.
 
-## Resultado: las temporadas icónicas
+## Temporadas para probar
 
-`iconicas.c` analiza las 13 temporadas de 57 o más HR entre 1998 y 2025, más Ohtani 2024 (el 50-50) y José Bautista 2010, con 1 000 000 de temporadas simuladas por capa.
+Estas son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). Copia el comando de la columna que quieras y córrelo desde la carpeta del proyecto, una vez [compilado](#cómo-ejecutarlo).
 
-| Temporada | HR | Esperaba (capa 4) | Rango del 80 % | p-value | Qué tan raro |
-| --- | --- | --- | --- | --- | --- |
-| José Bautista 2010 | 54 | 20.8 | 14 a 28 | 1.0 × 10⁻⁶ | 1 en un millón |
-| Luis Gonzalez 2001 | 57 | 29.1 | 21 a 37 | 8.6 × 10⁻⁵ | 1 en 11 600 |
-| Aaron Judge 2022 | 62 | 33.8 | 25 a 43 | 3.0 × 10⁻⁴ | 1 en 3 300 |
-| Barry Bonds 2001 | 73 | 43.9 | 34 a 54 | 3.7 × 10⁻⁴ | 1 en 2 700 |
-| Sammy Sosa 1998 | 66 | 43.1 | 34 a 53 | 3.5 × 10⁻³ | 1 en 290 |
-| Cal Raleigh 2025 | 60 | 38.7 | 30 a 48 | 4.5 × 10⁻³ | 1 en 225 |
-| Mark McGwire 1998 | 70 | 54.5 | 44 a 66 | 4.5 × 10⁻² | 1 en 22 |
-| Ryan Howard 2006 | 58 | 42.2 | 30 a 55 | 6.6 × 10⁻² | 1 en 15 |
-| Shohei Ohtani 2024 | 54 | 44.8 | 35 a 55 | 0.13 | 1 en 8 |
-| Alex Rodriguez 2002 | 57 | 47.8 | 38 a 58 | 0.14 | 1 en 7 |
-| Sammy Sosa 1999 | 63 | 53.6 | 43 a 65 | 0.14 | 1 en 7 |
-| Giancarlo Stanton 2017 | 59 | 51.6 | 41 a 63 | 0.21 | 1 en 5 |
-| Aaron Judge 2024 | 58 | 51.3 | 41 a 62 | 0.22 | 1 en 5 |
-| Sammy Sosa 2001 | 64 | 58.5 | 48 a 70 | 0.28 | 1 en 4 |
-| Mark McGwire 1999 | 65 | 65.6 | 54 a 77 | 0.54 | 1 en 2 |
+| Jugador | Año | Comando | HR |
+| --- | --- | --- | --- |
+| Barry Bonds | 2001 | `./simular "Barry Bonds" 2001` | 73 |
+| Mark McGwire | 1998 | `./simular "Mark McGwire" 1998` | 70 |
+| Sammy Sosa | 1998 | `./simular "Sammy Sosa" 1998` | 66 |
+| Mark McGwire | 1999 | `./simular "Mark McGwire" 1999` | 65 |
+| Sammy Sosa | 2001 | `./simular "Sammy Sosa" 2001` | 64 |
+| Sammy Sosa | 1999 | `./simular "Sammy Sosa" 1999` | 63 |
+| Aaron Judge | 2022 | `./simular "Aaron Judge" 2022` | 62 |
+| Cal Raleigh | 2025 | `./simular "Cal Raleigh" 2025` | 60 |
+| Giancarlo Stanton | 2017 | `./simular "Giancarlo Stanton" 2017` | 59 |
+| Ryan Howard | 2006 | `./simular "Ryan Howard" 2006` | 58 |
+| Aaron Judge | 2024 | `./simular "Aaron Judge" 2024` | 58 |
+| Luis Gonzalez | 2001 | `./simular "Luis Gonzalez" 2001` | 57 |
+| Alex Rodriguez | 2002 | `./simular "Alex Rodriguez" 2002` | 57 |
+| Shohei Ohtani | 2024 | `./simular "Shohei Ohtani" 2024` | 54 |
+| José Bautista | 2010 | `./simular bautj002 2010` | 54 |
 
-*La línea punteada de la gráfica de arriba es 1 en 7 144: las temporadas a su derecha son más raras de lo que se esperaría ver una sola vez entre todas las temporadas de regulares analizadas.*
+Cada comando calcula el talento del jugador con el modelo completo, simula 1 000 000 de temporadas y guarda el histograma en `experimentos/capa4/<id>_<año>.csv`. Para verlo, usa el nombre de ese archivo en el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy).
 
-**Lo que se concluye:**
-
-1. **La anomalía no es la cantidad de jonrones, sino el salto respecto a lo esperado.** McGwire 1998 (70 HR) es apenas 1 en 22, porque ya había pegado 58 en 1997. Bautista (54) y Gonzalez (57), que venían de 13 y de unos 30, son los más anómalos.
-2. **Las más anómalas:** Bautista 2010, Gonzalez 2001, Judge 2022 y Bonds 2001. Las cuatro son más raras que 1 en 7 144, el número de temporadas de regulares analizadas: el modelo esperaría ver menos de una así en todo 1998–2025.
-3. **Las capas cambian el veredicto.** Judge 2022 pasa de 1 en 120 (capa 2) a 1 en 3 300 con época y estadio, porque pegó 62 en un año de pelota "muerta". Bonds 2001 baja a 1 en 470 con la época y vuelve a subir a 1 en 2 700 con el estadio, porque Pacific Bell Park quitaba 12 % de jonrones.
-4. **Advertencia:** entre 7 144 temporadas, por pura suerte se esperarían 2 o 3 con p ≈ 4 × 10⁻⁴. Un p-value chico dice que la temporada es muy inusual para el modelo, no que sea imposible ni que pruebe una causa.
+> **Con nombres repetidos usa el id.** Hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso su comando lleva el id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
 
 ## Cómo ejecutarlo
 
@@ -170,7 +165,7 @@ git clone https://github.com/maneGc/ace_of_diamond.git
 cd ace_of_diamond
 ```
 
-**2. Compilar los cuatro programas** (una sola vez; cada uno tiene su propio `main`, por eso son cuatro comandos)
+**2. Compilar los tres programas** (una sola vez; cada uno tiene su propio `main`, por eso son tres comandos)
 
 ```bash
 gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/demo/demo.c -lm -o demo
@@ -182,10 +177,6 @@ gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/sr
 
 ```bash
 gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/comparar.c -lm -o comparar
-```
-
-```bash
-gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/iconicas.c -lm -o iconicas
 ```
 
 <p align="center"><img src="docs/gif/linux_compilar.gif" alt="Compilar en Linux" width="760"></p>
@@ -247,7 +238,6 @@ Como el generador de números aleatorios está escrito en el proyecto, **Windows
 | 1 | `./demo` | calcula el talento θ de un jugador, paso a paso | instantáneo | nada | la terminal |
 | 2 | `./simular` | 1 000 000 de temporadas de un jugador | ~2 s | `experimentos/capaN/<id>_<año>.csv` | `graficar_simulacion.py` |
 | 3 | `./comparar` | las 7 144 temporadas, capas 0 a 4, contra la realidad | ~1.5 min | `experimentos/capa4/comparacion.csv` | `comparar_capas.py` |
-| 4 | `./iconicas` | las 15 temporadas icónicas, 1 000 000 de simulaciones por capa | ~2 min | `experimentos/iconicas/*.csv` | `graficar_iconicas.py` |
 
 Los scripts de Python **abren ventanas** con las gráficas y no guardan archivos. Cierra la ventana para volver a la terminal.
 
@@ -293,20 +283,6 @@ python3 experimentos/comparar_capas.py
 
 <p align="center"><img src="docs/gif/linux_comparar.gif" alt="Comparar las capas contra la realidad" width="760"></p>
 
-### 4. Las temporadas icónicas: `iconicas` + `graficar_iconicas.py`
-
-```bash
-./iconicas
-```
-
-```bash
-python3 experimentos/graficar_iconicas.py
-```
-
-Imprime la tabla de las 15 temporadas con su p-value (`iconicas` calcula el de cada capa; el script usa el del modelo completo) y abre una ventana con el ranking "1 en N", la gráfica de barras de la [sección de resultados](#resultado-las-temporadas-icónicas).
-
-<p align="center"><img src="docs/gif/linux_iconicas.gif" alt="Las temporadas icónicas" width="760"></p>
-
 > Las animaciones de terminal reproducen la salida real de los programas. Las de Windows son una recreación con esa misma salida, que es idéntica en los dos sistemas.
 
 ## Problemas comunes
@@ -340,7 +316,7 @@ ace_of_diamond/
 │       ├── rng.c               xoshiro256**: uniforme, normal y Gamma
 │       ├── simulacion.c        Monte Carlo: θ fijo o θ ~ Beta en cada temporada
 │       ├── demo/demo.c         el talento paso a paso, en la terminal
-│       └── experimentos/       simular.c · comparar.c · iconicas.c
+│       └── experimentos/       simular.c · comparar.c
 ├── experimentos/               scripts de Python para graficar (y los CSV que escribe C)
 ├── data/inputs/                player_seasons.csv · league_seasons.csv · players.csv
 ├── etl/                        de los datos de Retrosheet a data/inputs/ (opcional)
