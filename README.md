@@ -97,7 +97,27 @@ El factor de cada estadio divide los jonrones por turno en los juegos que el equ
 
 ## Temporadas para probar
 
-Estas son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). Copia el comando de la columna que quieras y córrelo desde la carpeta del proyecto, una vez [compilado](#cómo-ejecutarlo).
+Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno con datos muy malos, uno con datos promedio y varios con datos extremadamente buenos. Copia el comando que quieras y córrelo desde la carpeta del proyecto, una vez [compilado](#cómo-ejecutarlo).
+
+### 1. Un jugador con datos muy malos
+
+| Jugador | Año | Comando | HR |
+| --- | --- | --- | --- |
+| Juan Pierre | 2007 | `./simular "Juan Pierre" 2007` | 0 |
+
+Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero. Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
+
+### 2. Un jugador con datos promedio
+
+| Jugador | Año | Comando | HR |
+| --- | --- | --- | --- |
+| Bobby Abreu | 2008 | `./simular "Bobby Abreu" 2008` | 20 |
+
+Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana. Es el caso normal: el modelo no se sorprende.
+
+### 3. Jugadores con datos extremadamente buenos
+
+Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73.
 
 | Jugador | Año | Comando | HR |
 | --- | --- | --- | --- |
