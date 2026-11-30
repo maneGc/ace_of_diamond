@@ -27,8 +27,12 @@ int main(int argc, char **argv)
     if (data_load(&ds, "data/inputs")) return 1;
     const Player *pl = data_find_player(&ds, argv[1]);
     Talent tl;
-    if (!pl || talent_estimate(&ds, pl, t, capa, &tl)) {
-        fprintf(stderr, "No hay datos de %s entre %d y %d\n", argv[1], t - 3, t - 1);
+    if (!pl) {
+        fprintf(stderr, "No encontré a \"%s\". Revisa cómo está escrito (con acentos) o usa su id, por ejemplo judga001.\n", argv[1]);
+        return 1;
+    }
+    if (talent_estimate(&ds, pl, t, capa, &tl)) {
+        fprintf(stderr, "%s %s no jugó entre %d y %d: no hay datos para estimar su talento.\n", pl->first, pl->last, t - 3, t - 1);
         return 1;
     }
     const SeasonRow *cur = data_season(&ds, pl->id, t);

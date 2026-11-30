@@ -103,17 +103,17 @@ Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno
 
 ### 1. Un jugador con datos muy malos
 
-| Jugador | Año | Comando | HR |
-| --- | --- | --- | --- |
-| Juan Pierre | 2007 | `./simular "Juan Pierre" 2007` | 0 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR |
+| --- | --- | --- | --- | --- |
+| Juan Pierre | 2007 | `./simular "Juan Pierre" 2007` | `./simular pierj002 2007` | 0 |
 
 Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero. Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
 
 ### 2. Un jugador con datos promedio
 
-| Jugador | Año | Comando | HR |
-| --- | --- | --- | --- |
-| Bobby Abreu | 2008 | `./simular "Bobby Abreu" 2008` | 20 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR |
+| --- | --- | --- | --- | --- |
+| Bobby Abreu | 2008 | `./simular "Bobby Abreu" 2008` | `./simular abreb001 2008` | 20 |
 
 Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana. Es el caso normal: el modelo no se sorprende.
 
@@ -121,27 +121,27 @@ Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera 
 
 Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73.
 
-| Jugador | Año | Comando | HR |
-| --- | --- | --- | --- |
-| Barry Bonds | 2001 | `./simular "Barry Bonds" 2001` | 73 |
-| Mark McGwire | 1998 | `./simular "Mark McGwire" 1998` | 70 |
-| Sammy Sosa | 1998 | `./simular "Sammy Sosa" 1998` | 66 |
-| Mark McGwire | 1999 | `./simular "Mark McGwire" 1999` | 65 |
-| Sammy Sosa | 2001 | `./simular "Sammy Sosa" 2001` | 64 |
-| Sammy Sosa | 1999 | `./simular "Sammy Sosa" 1999` | 63 |
-| Aaron Judge | 2022 | `./simular "Aaron Judge" 2022` | 62 |
-| Cal Raleigh | 2025 | `./simular "Cal Raleigh" 2025` | 60 |
-| Giancarlo Stanton | 2017 | `./simular "Giancarlo Stanton" 2017` | 59 |
-| Ryan Howard | 2006 | `./simular "Ryan Howard" 2006` | 58 |
-| Aaron Judge | 2024 | `./simular "Aaron Judge" 2024` | 58 |
-| Luis Gonzalez | 2001 | `./simular "Luis Gonzalez" 2001` | 57 |
-| Alex Rodriguez | 2002 | `./simular "Alex Rodriguez" 2002` | 57 |
-| Shohei Ohtani | 2024 | `./simular "Shohei Ohtani" 2024` | 54 |
-| José Bautista | 2010 | `./simular bautj002 2010` | 54 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR |
+| --- | --- | --- | --- | --- |
+| Barry Bonds | 2001 | `./simular "Barry Bonds" 2001` | `./simular bondb001 2001` | 73 |
+| Mark McGwire | 1998 | `./simular "Mark McGwire" 1998` | `./simular mcgwm001 1998` | 70 |
+| Sammy Sosa | 1998 | `./simular "Sammy Sosa" 1998` | `./simular sosas001 1998` | 66 |
+| Mark McGwire | 1999 | `./simular "Mark McGwire" 1999` | `./simular mcgwm001 1999` | 65 |
+| Sammy Sosa | 2001 | `./simular "Sammy Sosa" 2001` | `./simular sosas001 2001` | 64 |
+| Sammy Sosa | 1999 | `./simular "Sammy Sosa" 1999` | `./simular sosas001 1999` | 63 |
+| Aaron Judge | 2022 | `./simular "Aaron Judge" 2022` | `./simular judga001 2022` | 62 |
+| Cal Raleigh | 2025 | `./simular "Cal Raleigh" 2025` | `./simular ralec001 2025` | 60 |
+| Giancarlo Stanton | 2017 | `./simular "Giancarlo Stanton" 2017` | `./simular stanm004 2017` | 59 |
+| Ryan Howard | 2006 | `./simular "Ryan Howard" 2006` | `./simular howar001 2006` | 58 |
+| Aaron Judge | 2024 | `./simular "Aaron Judge" 2024` | `./simular judga001 2024` | 58 |
+| Luis Gonzalez | 2001 | `./simular "Luis Gonzalez" 2001` | `./simular gonzl001 2001` | 57 |
+| Alex Rodriguez | 2002 | `./simular "Alex Rodriguez" 2002` | `./simular rodra001 2002` | 57 |
+| Shohei Ohtani | 2024 | `./simular "Shohei Ohtani" 2024` | `./simular ohtas001 2024` | 54 |
+| José Bautista | 2010 | no sirve: hay dos con ese nombre | `./simular bautj002 2010` | 54 |
 
 Cada comando calcula el talento del jugador con el modelo completo, simula 1 000 000 de temporadas y guarda el histograma en `experimentos/capa4/<id>_<año>.csv`. Para verlo, usa el nombre de ese archivo en el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy).
 
-> **Con nombres repetidos usa el id.** Hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso su comando lleva el id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
+> **Si el nombre no funciona, usa el id.** El comando con el nombre exige escribirlo igual que en los datos (con acentos: `José Bautista`, no `Jose`; `Aaron Judge`, no `Judd`). El id es único y no tiene ese problema. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
 
 ## Cómo ejecutarlo
 
@@ -286,6 +286,8 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 
 | Mensaje | Causa | Solución |
 | --- | --- | --- |
+| `No encontré a "…"` | el nombre no coincide con los datos (letra mal escrita, falta un acento) | escríbelo igual (`José`, no `Jose`) o usa el id: `./simular judga001 2022` |
+| `… no jugó entre 2019 y 2021` | el jugador sí existe, pero no tiene temporadas en los 3 años anteriores | elige otro año (por ejemplo, un novato no tiene datos previos) |
 | `engine/src/data.c: No such file or directory` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
 | `ctype.h` o `math.h: No such file or directory` | a `gcc` le faltan las cabeceras de C | Linux/WSL: `sudo apt install build-essential` |
 | `engine/src/demo/demo.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
