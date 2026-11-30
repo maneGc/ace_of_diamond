@@ -99,13 +99,13 @@ El factor de cada estadio divide los jonrones por turno en los juegos que el equ
 
 ## Temporadas para probar
 
-Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno con datos muy malos, uno con datos promedio y varios con datos extremadamente buenos. Copia el comando que quieras y córrelo desde la carpeta del proyecto, una vez [compilado](#cómo-ejecutarlo).
+Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno con datos muy malos, uno con datos promedio y varios con datos extremadamente buenos. Copia el comando que quieras y córrelo desde la carpeta del proyecto. `ace.py` compila lo que falte, muestra el talento del jugador, simula 1 000 000 de temporadas y abre la gráfica, todo seguido (en Windows usa `python` o `py` en lugar de `python3`, o el doble clic en `ace.bat`).
 
 ### 1. Un jugador con datos muy malos
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR |
 | --- | --- | --- | --- | --- |
-| Juan Pierre | 2007 | `./simular "Juan Pierre" 2007` | `./simular pierj002 2007` | 0 |
+| Juan Pierre | 2007 | `python3 ace.py "Juan Pierre" 2007` | `python3 ace.py pierj002 2007` | 0 |
 
 Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero. Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
 
@@ -113,7 +113,7 @@ Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % p
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR |
 | --- | --- | --- | --- | --- |
-| Bobby Abreu | 2008 | `./simular "Bobby Abreu" 2008` | `./simular abreb001 2008` | 20 |
+| Bobby Abreu | 2008 | `python3 ace.py "Bobby Abreu" 2008` | `python3 ace.py abreb001 2008` | 20 |
 
 Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana. Es el caso normal: el modelo no se sorprende.
 
@@ -123,25 +123,25 @@ Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR |
 | --- | --- | --- | --- | --- |
-| Barry Bonds | 2001 | `./simular "Barry Bonds" 2001` | `./simular bondb001 2001` | 73 |
-| Mark McGwire | 1998 | `./simular "Mark McGwire" 1998` | `./simular mcgwm001 1998` | 70 |
-| Sammy Sosa | 1998 | `./simular "Sammy Sosa" 1998` | `./simular sosas001 1998` | 66 |
-| Mark McGwire | 1999 | `./simular "Mark McGwire" 1999` | `./simular mcgwm001 1999` | 65 |
-| Sammy Sosa | 2001 | `./simular "Sammy Sosa" 2001` | `./simular sosas001 2001` | 64 |
-| Sammy Sosa | 1999 | `./simular "Sammy Sosa" 1999` | `./simular sosas001 1999` | 63 |
-| Aaron Judge | 2022 | `./simular "Aaron Judge" 2022` | `./simular judga001 2022` | 62 |
-| Cal Raleigh | 2025 | `./simular "Cal Raleigh" 2025` | `./simular ralec001 2025` | 60 |
-| Giancarlo Stanton | 2017 | `./simular "Giancarlo Stanton" 2017` | `./simular stanm004 2017` | 59 |
-| Ryan Howard | 2006 | `./simular "Ryan Howard" 2006` | `./simular howar001 2006` | 58 |
-| Aaron Judge | 2024 | `./simular "Aaron Judge" 2024` | `./simular judga001 2024` | 58 |
-| Luis Gonzalez | 2001 | `./simular "Luis Gonzalez" 2001` | `./simular gonzl001 2001` | 57 |
-| Alex Rodriguez | 2002 | `./simular "Alex Rodriguez" 2002` | `./simular rodra001 2002` | 57 |
-| Shohei Ohtani | 2024 | `./simular "Shohei Ohtani" 2024` | `./simular ohtas001 2024` | 54 |
-| José Bautista | 2010 | no sirve: hay dos con ese nombre | `./simular bautj002 2010` | 54 |
+| Barry Bonds | 2001 | `python3 ace.py "Barry Bonds" 2001` | `python3 ace.py bondb001 2001` | 73 |
+| Mark McGwire | 1998 | `python3 ace.py "Mark McGwire" 1998` | `python3 ace.py mcgwm001 1998` | 70 |
+| Sammy Sosa | 1998 | `python3 ace.py "Sammy Sosa" 1998` | `python3 ace.py sosas001 1998` | 66 |
+| Mark McGwire | 1999 | `python3 ace.py "Mark McGwire" 1999` | `python3 ace.py mcgwm001 1999` | 65 |
+| Sammy Sosa | 2001 | `python3 ace.py "Sammy Sosa" 2001` | `python3 ace.py sosas001 2001` | 64 |
+| Sammy Sosa | 1999 | `python3 ace.py "Sammy Sosa" 1999` | `python3 ace.py sosas001 1999` | 63 |
+| Aaron Judge | 2022 | `python3 ace.py "Aaron Judge" 2022` | `python3 ace.py judga001 2022` | 62 |
+| Cal Raleigh | 2025 | `python3 ace.py "Cal Raleigh" 2025` | `python3 ace.py ralec001 2025` | 60 |
+| Giancarlo Stanton | 2017 | `python3 ace.py "Giancarlo Stanton" 2017` | `python3 ace.py stanm004 2017` | 59 |
+| Ryan Howard | 2006 | `python3 ace.py "Ryan Howard" 2006` | `python3 ace.py howar001 2006` | 58 |
+| Aaron Judge | 2024 | `python3 ace.py "Aaron Judge" 2024` | `python3 ace.py judga001 2024` | 58 |
+| Luis Gonzalez | 2001 | `python3 ace.py "Luis Gonzalez" 2001` | `python3 ace.py gonzl001 2001` | 57 |
+| Alex Rodriguez | 2002 | `python3 ace.py "Alex Rodriguez" 2002` | `python3 ace.py rodra001 2002` | 57 |
+| Shohei Ohtani | 2024 | `python3 ace.py "Shohei Ohtani" 2024` | `python3 ace.py ohtas001 2024` | 54 |
+| José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 |
 
-Cada comando calcula el talento del jugador con el modelo completo, simula 1 000 000 de temporadas y guarda el histograma en `experimentos/capa4/<id>_<año>.csv`. Para verlo, usa el nombre de ese archivo en el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy).
+Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`. Si prefieres solo la simulación, cambia `python3 ace.py` por `./simular` (ver el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy)).
 
-> **Si el nombre no funciona, usa el id.** El comando con el nombre exige escribirlo igual que en los datos (con acentos: `José Bautista`, no `Jose`; `Aaron Judge`, no `Judd`). El id es único y no tiene ese problema. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
+> **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. Con `./simular` el nombre debe escribirse igual que en los datos (con acentos: `José Bautista`, no `Jose`). El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
 
 ## Cómo ejecutarlo
 
@@ -245,6 +245,8 @@ Como el generador de números aleatorios está escrito en el proyecto, **Windows
 
 ## Cómo usar el modelo, paso a paso
 
+**Lo más cómodo, jugador por jugador:** `python3 ace.py "Aaron Judge" 2022` hace los pasos 1, 2 y la gráfica juntos. Sin argumentos te pregunta el jugador y la temporada, y se repite hasta que escribas `q`. Lo que sigue explica cada programa por separado, para entender qué hace cada uno.
+
 | Paso | Programa | Qué hace | Tarda | Escribe | Se visualiza con |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `./demo` | calcula el talento θ de un jugador, paso a paso | instantáneo | nada | la terminal |
@@ -286,12 +288,12 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 
 | Mensaje | Causa | Solución |
 | --- | --- | --- |
-| `No encontré a "…"` | el nombre no coincide con los datos (letra mal escrita, falta un acento) | escríbelo igual (`José`, no `Jose`) o usa el id: `./simular judga001 2022` |
+| `No encontré a "…"` | el nombre no coincide con los datos (letra mal escrita, falta un acento) | escríbelo igual (`José`, no `Jose`) o usa el id: `./simular judga001 2022` (con `python3 ace.py` el nombre puede ir sin acentos) |
 | `… no jugó entre 2019 y 2021` | el jugador sí existe, pero no tiene temporadas en los 3 años anteriores | elige otro año (por ejemplo, un novato no tiene datos previos) |
 | `engine/src/data.c: No such file or directory` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
 | `ctype.h` o `math.h: No such file or directory` | a `gcc` le faltan las cabeceras de C | Linux/WSL: `sudo apt install build-essential` |
 | `engine/src/demo/demo.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
-| `FileNotFoundError: experimentos/capa4/bondb001_2001.csv` | falta correr el programa que crea el CSV | primero `./simular "Barry Bonds" 2001` y después el script de Python |
+| `FileNotFoundError: experimentos/capa4/bondb001_2001.csv` | falta correr el programa que crea el CSV | primero `./simular "Barry Bonds" 2001` y después el script de Python (con `python3 ace.py` no pasa: hace los dos pasos solo) |
 | `undefined reference to 'log'` (o `sqrt`, `exp`) | falta la librería matemática | agrega `-lm` al final del comando |
 | `undefined reference to 'prior_estimate'` (u otra función) | falta un `.c` en el comando | copia el comando completo de arriba |
 | `gcc: command not found` (Windows) | Git Bash no ve el `gcc` de MSYS2 | `export PATH="/c/msys64/ucrt64/bin:$PATH"` |
