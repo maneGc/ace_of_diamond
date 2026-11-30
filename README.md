@@ -10,9 +10,9 @@
 
 Simulador estocástico en C que mide **qué tan inusual fue una temporada histórica de jonrones** en la MLB. Para cada temporada simula un millón de temporadas posibles del jugador con el método de Monte Carlo y compara lo que de verdad pegó contra esa distribución.
 
-<p align="center"><img src="docs/graficas/iconicas_campanas.png" alt="Temporadas simuladas de 15 temporadas icónicas contra los jonrones reales" width="900"></p>
+<p align="center"><img src="docs/graficas/iconicas_ranking.png" alt="Ranking de anomalías de 15 temporadas icónicas con el modelo completo" width="800"></p>
 
-*Cada campana muestra lo que el modelo esperaba de una temporada icónica; la línea azul es lo que de verdad pasó. Cuanto más a la derecha de la campana, más anómala fue.*
+*Qué tan rara fue cada temporada icónica según el modelo completo: cuanto más larga la barra, más improbable era pegar tantos jonrones.*
 
 ## Contenido
 
@@ -137,9 +137,7 @@ Aun sabiendo el talento exacto, la pura suerte de los turnos deja un error de un
 | Sammy Sosa 2001 | 64 | 58.5 | 48 a 70 | 0.28 | 1 en 4 |
 | Mark McGwire 1999 | 65 | 65.6 | 54 a 77 | 0.54 | 1 en 2 |
 
-<p align="center"><img src="docs/graficas/iconicas_ranking.png" alt="Ranking de anomalías con el modelo completo" width="760"></p>
-
-*Con el modelo completo. La línea punteada es 1 en 7 144: las temporadas a su derecha son más raras de lo que se esperaría ver una sola vez entre todas las temporadas de regulares analizadas.*
+*La línea punteada de la gráfica de arriba es 1 en 7 144: las temporadas a su derecha son más raras de lo que se esperaría ver una sola vez entre todas las temporadas de regulares analizadas.*
 
 **Lo que se concluye:**
 
@@ -305,7 +303,7 @@ python3 experimentos/comparar_capas.py
 python3 experimentos/graficar_iconicas.py
 ```
 
-Imprime el p-value de cada temporada (la última columna es el modelo completo) y abre tres ventanas. Las dos del modelo completo son el ranking "1 en N" y las campanas de las 15 temporadas, que son las gráficas de la [sección de resultados](#resultado-las-temporadas-icónicas); la tercera compara el p-value entre capas.
+Imprime la tabla de las 15 temporadas con su p-value (`iconicas` calcula el de cada capa; el script usa el del modelo completo) y abre una ventana con el ranking "1 en N", la gráfica de barras de la [sección de resultados](#resultado-las-temporadas-icónicas).
 
 <p align="center"><img src="docs/gif/linux_iconicas.gif" alt="Las temporadas icónicas" width="760"></p>
 
