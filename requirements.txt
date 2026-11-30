@@ -1,7 +1,6 @@
 # Dependencias de Python de Ace of Diamond
 # Instalar (con el entorno virtual activado):  pip install -r requirements.txt
 #
-# matplotlib: solo para las gráficas de experimentos/ (graficar_simulacion.py
-# y comparar_capas.py).
+# matplotlib: solo para la gráfica de experimentos/graficar_simulacion.py.
 # El motor Monte Carlo está en C y se compila aparte (no se instala con pip).
 matplotlib

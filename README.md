@@ -18,13 +18,12 @@ Simulador estocástico en C que mide **qué tan inusual fue una temporada histó
 
 1. [La pregunta](#la-pregunta)
 2. [El modelo, capa por capa](#el-modelo-capa-por-capa)
-3. [¿Cada capa acerca el modelo a la realidad?](#cada-capa-acerca-el-modelo-a-la-realidad)
-4. [Temporadas para probar](#temporadas-para-probar)
-5. [Cómo ejecutarlo](#cómo-ejecutarlo) · [Linux](#linux) · [Windows](#windows)
-6. [Cómo usar el modelo, paso a paso](#cómo-usar-el-modelo-paso-a-paso)
-7. [Problemas comunes](#problemas-comunes)
-8. [Estructura del repositorio](#estructura-del-repositorio)
-9. [Datos y créditos](#datos-y-créditos)
+3. [Temporadas para probar](#temporadas-para-probar)
+4. [Cómo ejecutarlo](#cómo-ejecutarlo) · [Linux](#linux) · [Windows](#windows)
+5. [Cómo usar el modelo, paso a paso](#cómo-usar-el-modelo-paso-a-paso)
+6. [Problemas comunes](#problemas-comunes)
+7. [Estructura del repositorio](#estructura-del-repositorio)
+8. [Datos y créditos](#datos-y-créditos)
 
 ## La pregunta
 
@@ -38,7 +37,7 @@ p = \frac{\text{temporadas simuladas con } HR \ge HR_{\text{real}}}{N}, \qquad N
 
 ## El modelo, capa por capa
 
-El modelo se construyó por capas. Cada capa agrega una sola idea a la anterior y se probó contra la realidad antes de pasar a la siguiente. Cada una vive en su propia rama del repositorio.
+El modelo se construyó por capas. Cada capa agrega una sola idea a la anterior. Cada una vive en su propia rama del repositorio.
 
 | Capa | Rama | Qué agrega | Pregunta que responde |
 | --- | --- | --- | --- |
@@ -96,25 +95,6 @@ HR^*_k = PA_k \cdot \text{expit}\!\left(\text{logit}\,\frac{HR_k}{PA_k} - \text{
 
 El factor de cada estadio divide los jonrones por turno en los juegos que el equipo local juega en casa entre los de sus juegos de visitante (así se cancela la calidad del equipo). Se suman la temporada y sus vecinas (±1) y se encoge hacia 1 con 3 000 turnos imaginarios. $`\text{parque}`$ es el promedio, sobre los turnos del jugador, del logaritmo del factor de cada estadio donde bateó. La liga del prior se traduce igual, para que jugador y liga estén en el mismo ambiente.
 
-## ¿Cada capa acerca el modelo a la realidad?
-
-Para probarlo, `comparar.c` toma **las 7 144 temporadas de regulares** (300+ turnos) de 1998 a 2025, sin 2020. Para cada una calcula el talento solo con lo anterior, simula 2 000 temporadas y revisa si los jonrones reales cayeron dentro del **rango del 80 %** (del percentil 10 al 90). Si el modelo es honesto, el 80 % de las temporadas reales debe caer dentro.
-
-| Capa | Error promedio | Dentro del rango del 80 % | Abajo / arriba | ¿Aporta? |
-| --- | --- | --- | --- | --- |
-| 0 · tasa cruda | 4.96 HR | 62.6 % | 16.2 % / 21.3 % | base |
-| 1 · pesos | 4.94 HR | 62.7 % | 16.2 % / 21.1 % | muy poco |
-| 2 · Beta | 4.58 HR | 75.7 % | 11.7 % / 12.6 % | **mucho** |
-| 3 · época | 4.46 HR | 77.0 % | 11.5 % / 11.5 % | sí, sobre todo en años de pelota "viva" o "muerta" |
-| 4 · estadio | 4.44 HR | 77.1 % | 11.3 % / 11.6 % | en quienes cambian de estadio (4.21 → 4.06 HR) |
-| ideal | lo más bajo | 80 % | 10 % / 10 % | |
-
-<p align="center"><img src="docs/graficas/comparar_capa4.png" alt="Modelo completo: esperado contra real y dónde cae lo real" width="860"></p>
-
-*El modelo completo (capa 4). Izquierda: cada punto es una temporada, lo esperado contra lo real; la línea punteada es el acierto perfecto. Derecha: dónde cayó lo real respecto al rango del 80 %; las barras grises son lo ideal (10 % · 80 % · 10 %).*
-
-Aun sabiendo el talento exacto, la pura suerte de los turnos deja un error de unos 3.1 HR. Lo que queda entre 4.44 y 3.1 es del propio jugador (lesiones, cambios en su swing, rachas), que ninguna de estas variables captura.
-
 ## Temporadas para probar
 
 Estas son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). Copia el comando de la columna que quieras y córrelo desde la carpeta del proyecto, una vez [compilado](#cómo-ejecutarlo).
@@ -165,7 +145,7 @@ git clone https://github.com/maneGc/ace_of_diamond.git
 cd ace_of_diamond
 ```
 
-**2. Compilar los tres programas** (una sola vez; cada uno tiene su propio `main`, por eso son tres comandos)
+**2. Compilar los dos programas** (una sola vez; cada uno tiene su propio `main`, por eso son dos comandos)
 
 ```bash
 gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/demo/demo.c -lm -o demo
@@ -173,10 +153,6 @@ gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/sr
 
 ```bash
 gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/simular.c -lm -o simular
-```
-
-```bash
-gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/comparar.c -lm -o comparar
 ```
 
 <p align="center"><img src="docs/gif/linux_compilar.gif" alt="Compilar en Linux" width="760"></p>
@@ -237,9 +213,8 @@ Como el generador de números aleatorios está escrito en el proyecto, **Windows
 | --- | --- | --- | --- | --- | --- |
 | 1 | `./demo` | calcula el talento θ de un jugador, paso a paso | instantáneo | nada | la terminal |
 | 2 | `./simular` | 1 000 000 de temporadas de un jugador | ~2 s | `experimentos/capaN/<id>_<año>.csv` | `graficar_simulacion.py` |
-| 3 | `./comparar` | las 7 144 temporadas, capas 0 a 4, contra la realidad | ~1.5 min | `experimentos/capa4/comparacion.csv` | `comparar_capas.py` |
 
-Los scripts de Python **abren ventanas** con las gráficas y no guardan archivos. Cierra la ventana para volver a la terminal.
+El script de Python **abre una ventana** con la gráfica y no guarda archivos. Cierra la ventana para volver a la terminal.
 
 ### 1. El talento de un jugador: `demo`
 
@@ -268,20 +243,6 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 <p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Bonds 2001 con el modelo completo" width="560"></p>
 
 *Las 1 000 000 de temporadas simuladas de Bonds 2001. Esperaba 43.9 HR (línea negra); pegó 73 (línea azul). Solo 372 de un millón llegaron a 73 o más: p = 3.72 × 10⁻⁴.*
-
-### 3. Probar el modelo contra la realidad: `comparar` + `comparar_capas.py`
-
-```bash
-./comparar
-```
-
-```bash
-python3 experimentos/comparar_capas.py
-```
-
-`comparar` evalúa las 7 144 temporadas con todas las capas a la vez, así que la tabla que imprime trae una fila por capa (la de [arriba](#cada-capa-acerca-el-modelo-a-la-realidad)). La última fila es el modelo completo: 4.44 HR de error y 77.1 % dentro del rango del 80 %. La ventana dibuja una columna por capa (arriba esperado contra real, abajo dónde cae lo real); la última es el modelo completo, la que se ve en la sección de resultados.
-
-<p align="center"><img src="docs/gif/linux_comparar.gif" alt="Comparar las capas contra la realidad" width="760"></p>
 
 > Las animaciones de terminal reproducen la salida real de los programas. Las de Windows son una recreación con esa misma salida, que es idéntica en los dos sistemas.
 
@@ -316,7 +277,7 @@ ace_of_diamond/
 │       ├── rng.c               xoshiro256**: uniforme, normal y Gamma
 │       ├── simulacion.c        Monte Carlo: θ fijo o θ ~ Beta en cada temporada
 │       ├── demo/demo.c         el talento paso a paso, en la terminal
-│       └── experimentos/       simular.c · comparar.c
+│       └── experimentos/       simular.c
 ├── experimentos/               scripts de Python para graficar (y los CSV que escribe C)
 ├── data/inputs/                player_seasons.csv · league_seasons.csv · players.csv
 ├── etl/                        de los datos de Retrosheet a data/inputs/ (opcional)
