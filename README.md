@@ -8,6 +8,8 @@
 
 **Contacto:** emmanuelgc241@gmail.com
 
+**Uso de IA:** este proyecto se desarrolló con ayuda de [Claude](https://claude.ai) (Anthropic), un asistente de inteligencia artificial. Claude ayudó a escribir el código en C y en Python, los experimentos, la documentación y los materiales de estudio; el planteamiento del proyecto, sus decisiones y la revisión de los resultados fueron del autor.
+
 Simulador estocástico en C que mide **qué tan inusual fue una temporada histórica de jonrones** en la MLB. Para cada temporada simula un millón de temporadas posibles del jugador con el método de Monte Carlo y compara lo que de verdad pegó contra esa distribución.
 
 <p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Temporadas simuladas de Barry Bonds 2001 contra sus 73 HR reales" width="640"></p>
