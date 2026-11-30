@@ -156,7 +156,7 @@ El motor está en C (sin librerías externas) y las gráficas en Python. **Los d
 | --- | --- | --- | --- |
 | `gcc` (C11) | compilar el motor | `sudo apt install gcc` | [MSYS2](https://www.msys2.org) con el paquete `mingw-w64-ucrt-x86_64-gcc` |
 | una terminal bash | correr los comandos | la de siempre | Git Bash ([Git for Windows](https://git-scm.com/download/win)) |
-| Python 3 + matplotlib | solo para las gráficas | `sudo apt install python3 python3-venv` | [python.org](https://www.python.org/downloads/) (marca *Add python.exe to PATH*) |
+| Python 3 + matplotlib | solo para las gráficas | `sudo apt install python3 python3-venv python3-tk` | [python.org](https://www.python.org/downloads/) (marca *Add python.exe to PATH*) |
 
 > **Importante:** todos los comandos se corren **desde la carpeta del repositorio** (`ace_of_diamond/`). Los programas buscan ahí `data/inputs/` y escriben en `experimentos/`.
 
@@ -291,7 +291,7 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 python3 experimentos/comparar_capas.py
 ```
 
-`comparar` evalúa las 7 144 temporadas con todas las capas a la vez, así que la tabla que imprime trae una fila por capa (la de [arriba](#cada-capa-acerca-el-modelo-a-la-realidad)). La última fila es el modelo completo: 4.44 HR de error y 77.1 % dentro del rango del 80 %. La ventana dibuja una fila de gráficas por capa; la de la capa 4 es la que se ve en la sección de resultados.
+`comparar` evalúa las 7 144 temporadas con todas las capas a la vez, así que la tabla que imprime trae una fila por capa (la de [arriba](#cada-capa-acerca-el-modelo-a-la-realidad)). La última fila es el modelo completo: 4.44 HR de error y 77.1 % dentro del rango del 80 %. La ventana dibuja una columna por capa (arriba esperado contra real, abajo dónde cae lo real); la última es el modelo completo, la que se ve en la sección de resultados.
 
 <p align="center"><img src="docs/gif/linux_comparar.gif" alt="Comparar las capas contra la realidad" width="760"></p>
 
@@ -316,10 +316,14 @@ Imprime el p-value de cada temporada (la última columna es el modelo completo) 
 | Mensaje | Causa | Solución |
 | --- | --- | --- |
 | `engine/src/data.c: No such file or directory` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
+| `ctype.h` o `math.h: No such file or directory` | a `gcc` le faltan las cabeceras de C | Linux/WSL: `sudo apt install build-essential` |
+| `engine/src/demo/demo.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
+| `FileNotFoundError: experimentos/capa4/bondb001_2001.csv` | falta correr el programa que crea el CSV | primero `./simular "Barry Bonds" 2001` y después el script de Python |
 | `undefined reference to 'log'` (o `sqrt`, `exp`) | falta la librería matemática | agrega `-lm` al final del comando |
 | `undefined reference to 'prior_estimate'` (u otra función) | falta un `.c` en el comando | copia el comando completo de arriba |
 | `gcc: command not found` (Windows) | Git Bash no ve el `gcc` de MSYS2 | `export PATH="/c/msys64/ucrt64/bin:$PATH"` |
 | `python: command not found` (Windows) | Python no está en el PATH | usa `py`, o reinstala marcando *Add python.exe to PATH* |
+| `UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown` (no se abre la gráfica) | a Python le falta `tkinter` | Linux: `sudo apt install python3-tk` y recrea `.venv` (en WSL hace falta WSLg para que salgan las ventanas) |
 | `ModuleNotFoundError: No module named 'matplotlib'` | falta matplotlib o no activaste `.venv` | activa `.venv` y `pip install -r requirements.txt` |
 | `No pude escribir experimentos/...` | falta la carpeta de salida | corre desde la raíz del repositorio (las carpetas vienen en git) |
 | `KeyError: 'capa'` en Python | un ejecutable viejo escribió un CSV con otro formato | vuelve a compilar y a correr el programa |

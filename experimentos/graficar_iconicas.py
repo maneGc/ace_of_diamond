@@ -58,8 +58,10 @@ eje.set_xlim(-0.2, len(capas) - 0.2)
 eje.set_ylabel("p-value (escala logarítmica, más arriba = más anómala)")
 eje.set_title("¿Qué tan anómala fue cada temporada según cada capa?\n(si ninguna de las 1 000 000 simuladas llegó, se dibuja en 5e-7)")
 
+fig.tight_layout()
+
 # ---- 2. ranking con el modelo completo
-fig, eje = plt.subplots(figsize=(10, 7))
+fig, eje = plt.subplots(figsize=(11, 7))
 ys = list(range(len(orden)))[::-1]
 vals = [1 / p[(ultima, j, t)] for j, t in orden]
 eje.barh(ys, vals, color="#D86A3C")
@@ -73,6 +75,7 @@ eje.set_xlabel("1 en N temporadas (escala logarítmica)")
 eje.set_title(f"Ranking de anomalías con el modelo completo (capa {ultima})")
 eje.set_xlim(1, N_SIM * 8)
 eje.set_ylim(-1.2, len(orden) - 0.4)
+fig.tight_layout()                                  # que no se corten los nombres
 
 # ---- 3. las campanas
 cols = 5
