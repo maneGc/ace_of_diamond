@@ -23,6 +23,7 @@ def uno_en(p, n):
     return f"1 de cada {round(1 / p):,} temporadas".replace(",", " ")
 
 
+alto = 0                      # la barra más alta de todas, para dejar espacio a la leyenda
 fig, ejes = plt.subplots(1, len(rutas), figsize=(7 * len(rutas), 5), sharex=True, sharey=True, squeeze=False)
 for eje, ruta in zip(ejes[0], rutas):
     filas = list(csv.DictReader(open(ruta, encoding="utf-8")))
@@ -32,6 +33,7 @@ for eje, ruta in zip(ejes[0], rutas):
     media = sum(k * c for k, c in zip(hr, temporadas)) / n
     f0 = filas[0]
 
+    alto = max(alto, max(temporadas) / n)
     eje.bar(hr, [c / n for c in temporadas], color="#D86A3C")
     eje.axvline(media, color="black", label=f"promedio {media:.1f} HR")
     real = int(f0["real"])
@@ -45,5 +47,6 @@ for eje, ruta in zip(ejes[0], rutas):
     eje.set_ylabel("proporción de temporadas")
     eje.legend(loc="upper center")
 
+ejes[0][0].set_ylim(0, alto * 1.45)     # los ejes comparten la escala vertical
 plt.tight_layout()
 plt.show()                     # abre la gráfica en una ventana; no guarda nada

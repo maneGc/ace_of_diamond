@@ -22,7 +22,7 @@ Simulador estocástico en C que mide **qué tan inusual fue una temporada histó
 2. [El modelo, capa por capa](#el-modelo-capa-por-capa)
 3. [Temporadas para probar](#temporadas-para-probar)
 4. [Cómo ejecutarlo](#cómo-ejecutarlo) · [Linux](#linux) · [Windows](#windows)
-5. [Cómo usar el modelo, paso a paso](#cómo-usar-el-modelo-paso-a-paso)
+5. [Cómo usar el modelo](#cómo-usar-el-modelo)
 6. [Problemas comunes](#problemas-comunes)
 7. [Estructura del repositorio](#estructura-del-repositorio)
 8. [Datos y créditos](#datos-y-créditos)
@@ -141,21 +141,18 @@ Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y
 | Shohei Ohtani | 2024 | `python3 ace.py "Shohei Ohtani" 2024` | `python3 ace.py ohtas001 2024` | 54 | 1 de cada 8 |
 | José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 | 1 de cada 1 000 000 |
 
-Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. La última columna dice qué tan seguido pasa lo que el jugador de verdad pegó (el p-value, dicho en palabras): cuanto más grande el número, más raro. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`. Si prefieres solo la simulación, cambia `python3 ace.py` por `./simular` (ver el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy)).
+Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. La última columna dice qué tan seguido pasa lo que el jugador de verdad pegó (el p-value, dicho en palabras): cuanto más grande el número, más raro. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`.
 
-> **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. Con `./simular` el nombre debe escribirse igual que en los datos (con acentos: `José Bautista`, no `Jose`). El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
+> **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
 
 ## Cómo ejecutarlo
 
-El motor está en C (sin librerías externas) y las gráficas en Python. **Los datos ya vienen en el repositorio** (`data/inputs/`, 1.1 MB), así que no hace falta descargar nada más.
+El motor está en C (sin librerías externas) y las gráficas en Python. **Los datos ya vienen en el repositorio** (`data/inputs/`, 1.1 MB), así que no hace falta descargar nada más. Todo se corre con **un solo comando**, `ace.py`, que compila lo que falte, muestra el talento del jugador, simula 1 000 000 de temporadas y abre la gráfica.
 
 | Necesitas | Para qué | Linux (Ubuntu/Debian) | Windows |
 | --- | --- | --- | --- |
-| `gcc` (C11) | compilar el motor | `sudo apt install gcc` | [MSYS2](https://www.msys2.org) con el paquete `mingw-w64-ucrt-x86_64-gcc` |
-| una terminal bash | correr los comandos | la de siempre | Git Bash ([Git for Windows](https://git-scm.com/download/win)) |
-| Python 3 + matplotlib | solo para las gráficas | `sudo apt install python3 python3-venv python3-tk` | [python.org](https://www.python.org/downloads/) (marca *Add python.exe to PATH*) |
-
-> **Importante:** todos los comandos se corren **desde la carpeta del repositorio** (`ace_of_diamond/`). Los programas buscan ahí `data/inputs/` y escriben en `experimentos/`.
+| `gcc` (C11) | compilar el motor (lo hace `ace.py` solo) | `sudo apt install build-essential` | [MSYS2](https://www.msys2.org) con el paquete `mingw-w64-ucrt-x86_64-gcc` |
+| Python 3 + matplotlib | correr `ace.py` y dibujar la gráfica | `sudo apt install python3 python3-venv python3-tk` | [python.org](https://www.python.org/downloads/) (marca *Add python.exe to PATH*) |
 
 ### Linux
 
@@ -169,19 +166,7 @@ git clone https://github.com/maneGc/ace_of_diamond.git
 cd ace_of_diamond
 ```
 
-**2. Compilar los dos programas** (una sola vez; cada uno tiene su propio `main`, por eso son dos comandos)
-
-```bash
-gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/demo/demo.c -lm -o demo
-```
-
-```bash
-gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/simular.c -lm -o simular
-```
-
-<p align="center"><img src="docs/gif/linux_compilar.gif" alt="Compilar en Linux" width="760"></p>
-
-**3. Preparar Python para las gráficas** (una sola vez)
+**2. Preparar Python** (una sola vez)
 
 ```bash
 python3 -m venv .venv
@@ -195,116 +180,76 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Listo. **Todo con un comando** (compila, muestra el talento del jugador, simula y abre la gráfica):
+**3. Ejecutar**
 
 ```bash
 python3 ace.py "Barry Bonds" 2001
 ```
 
-O sigue con [Cómo usar el modelo](#cómo-usar-el-modelo-paso-a-paso), paso por paso. En Linux, los scripts de Python se llaman con `python3` (o `python` si activaste `.venv`).
+La primera vez compila los programas en C (unos segundos); después ya no. Con el entorno activado también sirve `python`.
+
+<p align="center"><img src="docs/gif/linux_ace.gif" alt="python3 ace.py con Barry Bonds 2001" width="760"></p>
 
 ### Windows
 
-**Opción más fácil: doble clic en `ace.bat`.** Corre todo el proyecto seguido: compila lo que falte, te pregunta el jugador y la temporada, muestra el talento del jugador (la demo), simula 1 000 000 de temporadas y abre la gráfica de Python. Al terminar te deja elegir otro jugador (`q` para salir). Necesita `gcc` (MSYS2) y Python con la opción *Add python.exe to PATH*; la primera vez instala `matplotlib` solo. También se puede pasar el jugador directo desde una terminal:
+**Opción más fácil: doble clic en `ace.bat`.** Te pregunta el jugador y la temporada (Enter acepta lo que está entre paréntesis), corre todo y, al terminar, te deja elegir otro jugador (`q` para salir). La primera vez instala `matplotlib` solo.
+
+<p align="center"><img src="docs/gif/windows_ace_bat.gif" alt="Doble clic en ace.bat" width="760"></p>
+
+**Desde una terminal.** En Git Bash, cmd o PowerShell, dentro de la carpeta del proyecto:
 
 ```bash
-python ace.py "Barry Bonds" 2001
+py ace.py "Barry Bonds" 2001
 ```
 
-Acepta nombre, apellido o id, sin acentos (`python ace.py judge 2022`). Si hay dos jugadores con el mismo nombre, como José Bautista, elige solo al que jugó en esos años.
-
-**Solo la demo: doble clic en `demo.bat`.** Compila la demo la primera vez (busca `gcc` en `C:\msys64\ucrt64\bin`) y te pregunta el jugador y la temporada. Enter acepta lo que está entre paréntesis y `q` sale.
-
-<p align="center"><img src="docs/gif/windows_demo_bat.gif" alt="Doble clic en demo.bat" width="760"></p>
-
-**Todo el proyecto, con Git Bash.** Los comandos son **los mismos que en Linux**; solo cambian dos cosas:
-
-1. Para que Git Bash encuentre el `gcc` de MSYS2 (si `gcc --version` no responde):
-
-   ```bash
-   export PATH="/c/msys64/ucrt64/bin:$PATH"
-   ```
-
-2. Python se llama `python` (o `py`) y el entorno se activa desde `Scripts`:
-
-   ```bash
-   python -m venv .venv
-   ```
-
-   ```bash
-   source .venv/Scripts/activate
-   ```
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-`gcc` de MSYS2 agrega `.exe` solo (`-o simular` crea `simular.exe`) y Git Bash lo ejecuta igual con `./simular`. En PowerShell o cmd se escribe `.\simular.exe "Barry Bonds" 2001`.
-
-<p align="center"><img src="docs/gif/windows_gitbash.gif" alt="Compilar, simular y graficar en Git Bash" width="760"></p>
-
-Como el generador de números aleatorios está escrito en el proyecto, **Windows y Linux dan exactamente los mismos resultados** con la misma semilla.
-
-## Cómo usar el modelo, paso a paso
-
-**Lo más cómodo, jugador por jugador:** `python3 ace.py "Aaron Judge" 2022` hace los pasos 1, 2 y la gráfica juntos. Sin argumentos te pregunta el jugador y la temporada, y se repite hasta que escribas `q`. Lo que sigue explica cada programa por separado, para entender qué hace cada uno.
-
-| Paso | Programa | Qué hace | Tarda | Escribe | Se visualiza con |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `./demo` | calcula el talento θ de un jugador, paso a paso | instantáneo | nada | la terminal |
-| 2 | `./simular` | 1 000 000 de temporadas de un jugador | ~2 s | `experimentos/capaN/<id>_<año>.csv` | `graficar_simulacion.py` |
-
-El script de Python **abre una ventana** con la gráfica y no guarda archivos. Cierra la ventana para volver a la terminal.
-
-### 1. El talento de un jugador: `demo`
+(Si `py` no funciona, prueba con `python`.) En Git Bash, para que encuentre el `gcc` de MSYS2, si `gcc --version` no responde:
 
 ```bash
-./demo "Barry Bonds" 2001
+export PATH="/c/msys64/ucrt64/bin:$PATH"
 ```
 
-Muestra cada paso del modelo con números: sus temporadas anteriores traducidas a la época y a sus estadios (HR*), la tasa con pesos, la Beta de la liga y la mezcla jugador + liga. Sin argumentos (`./demo`) pregunta el jugador y la temporada; acepta nombre, apellido o id de Retrosheet, con o sin acentos (`acuña`, `judge`, `bondb001`).
+Como el generador de números aleatorios está escrito en el proyecto, **Windows y Linux dan exactamente los mismos resultados**. Las animaciones de terminal de este README reproducen la salida real del programa; las de Windows son una recreación con esa misma salida.
 
-<p align="center"><img src="docs/gif/linux_demo.gif" alt="La demo con Barry Bonds 2001" width="760"></p>
-
-### 2. Simular un jugador: `simular` + `graficar_simulacion.py`
+## Cómo usar el modelo
 
 ```bash
-./simular "Barry Bonds" 2001
+python3 ace.py "Aaron Judge" 2022
 ```
 
-Calcula el talento con el modelo completo (capa 4), simula 1 000 000 de temporadas con los 664 turnos que tuvo y guarda el histograma en `experimentos/capa4/bondb001_2001.csv`. Para ver la campana:
+(en Windows, `py ace.py ...` o doble clic en `ace.bat`). Sin argumentos te pregunta el jugador y la temporada y se repite hasta que escribas `q`.
 
-```bash
-python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
-```
+**Qué acepta.** Nombre, apellido o id de Retrosheet, con o sin acentos: `"Aaron Judge"`, `judge`, `judga001`. Si no das la temporada, usa la de más jonrones del jugador desde 1998. Si hay dos jugadores con el mismo nombre (como José Bautista), elige al que jugó en esos años.
 
-<p align="center"><img src="docs/gif/linux_simular.gif" alt="Simular y graficar" width="760"></p>
+**Qué hace, en orden:**
+
+1. **Compila** los programas en C si hace falta.
+2. **Calcula el talento θ** del jugador con el modelo completo y lo muestra paso a paso: sus tres temporadas anteriores traducidas a la época y a sus estadios (HR\*), la tasa con pesos, la Beta de la liga y la mezcla jugador + liga.
+3. **Simula 1 000 000 de temporadas** con ese talento.
+4. **Abre la gráfica** con las temporadas simuladas y los jonrones que de verdad pegó.
+
+**Cómo leer el resultado.**
 
 <p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Bonds 2001 con el modelo completo" width="560"></p>
 
-*Las 1 000 000 de temporadas simuladas de Bonds 2001. Esperaba 43.9 HR (línea negra); pegó 73 (línea azul). Solo 372 de un millón llegaron a 73 o más: p = 3.72 × 10⁻⁴, es decir, 1 de cada 2 688 temporadas.*
-
-> Las animaciones de terminal reproducen la salida real de los programas. Las de Windows son una recreación con esa misma salida, que es idéntica en los dos sistemas.
+- La **campana** son las temporadas simuladas; la **línea negra**, el promedio (lo que el modelo esperaba: 43.9 HR).
+- La **línea azul** es lo que de verdad pegó (73 HR). Cuanto más lejos de la campana, más inusual fue.
+- La leyenda y la terminal dicen el **p-value** y qué tan seguido pasa: *"p-value = 3.72e-04: pasa 1 de cada 2 688 temporadas"*.
 
 ## Problemas comunes
 
 | Mensaje | Causa | Solución |
 | --- | --- | --- |
-| `No encontré a "…"` | el nombre no coincide con los datos (letra mal escrita, falta un acento) | escríbelo igual (`José`, no `Jose`) o usa el id: `./simular judga001 2022` (con `python3 ace.py` el nombre puede ir sin acentos) |
+| `No encontré a "…"` | el nombre no coincide con los datos (letra mal escrita, falta un acento) | prueba solo con el apellido o con el id: `python3 ace.py judga001 2022` |
 | `… no jugó entre 2019 y 2021` | el jugador sí existe, pero no tiene temporadas en los 3 años anteriores | elige otro año (por ejemplo, un novato no tiene datos previos) |
-| `engine/src/data.c: No such file or directory` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
+| `engine/src/data.c: No such file or directory` / `No such file: data/inputs/...` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
 | `ctype.h` o `math.h: No such file or directory` | a `gcc` le faltan las cabeceras de C | Linux/WSL: `sudo apt install build-essential` |
 | `engine/src/demo/demo.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
-| `FileNotFoundError: experimentos/capa4/bondb001_2001.csv` | falta correr el programa que crea el CSV | primero `./simular "Barry Bonds" 2001` y después el script de Python (con `python3 ace.py` no pasa: hace los dos pasos solo) |
-| `undefined reference to 'log'` (o `sqrt`, `exp`) | falta la librería matemática | agrega `-lm` al final del comando |
-| `undefined reference to 'prior_estimate'` (u otra función) | falta un `.c` en el comando | copia el comando completo de arriba |
-| `gcc: command not found` (Windows) | Git Bash no ve el `gcc` de MSYS2 | `export PATH="/c/msys64/ucrt64/bin:$PATH"` |
+| `No encontré gcc` (Windows) | `ace.py` no ve el `gcc` de MSYS2 | instala MSYS2 con `mingw-w64-ucrt-x86_64-gcc`; en Git Bash, `export PATH="/c/msys64/ucrt64/bin:$PATH"` |
 | `python: command not found` (Windows) | Python no está en el PATH | usa `py`, o reinstala marcando *Add python.exe to PATH* |
 | `UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown` (no se abre la gráfica) | a Python le falta `tkinter` | Linux: `sudo apt install python3-tk` y recrea `.venv` (en WSL hace falta WSLg para que salgan las ventanas) |
 | `ModuleNotFoundError: No module named 'matplotlib'` | falta matplotlib o no activaste `.venv` | activa `.venv` y `pip install -r requirements.txt` |
 | `No pude escribir experimentos/...` | falta la carpeta de salida | corre desde la raíz del repositorio (las carpetas vienen en git) |
-| `KeyError: 'capa'` en Python | un ejecutable viejo escribió un CSV con otro formato | vuelve a compilar y a correr el programa |
-| `θ` se ve como `╬©` | consola de Windows sin UTF-8 | usa Git Bash, `ace.bat` o `demo.bat` (ya activan UTF-8) |
+| `θ` se ve como `╬©` | consola de Windows sin UTF-8 | usa `ace.bat` o Git Bash (ya activan UTF-8) |
 
 ## Estructura del repositorio
 
