@@ -193,11 +193,25 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Listo: sigue con [Cómo usar el modelo](#cómo-usar-el-modelo-paso-a-paso). En Linux, los scripts de Python se llaman con `python3` (o `python` si activaste `.venv`).
+Listo. **Todo con un comando** (compila, muestra el talento del jugador, simula y abre la gráfica):
+
+```bash
+python3 ace.py "Barry Bonds" 2001
+```
+
+O sigue con [Cómo usar el modelo](#cómo-usar-el-modelo-paso-a-paso), paso por paso. En Linux, los scripts de Python se llaman con `python3` (o `python` si activaste `.venv`).
 
 ### Windows
 
-**Opción rápida: doble clic en `demo.bat`.** Compila la demo la primera vez (busca `gcc` en `C:\msys64\ucrt64\bin`) y te pregunta el jugador y la temporada. Enter acepta lo que está entre paréntesis y `q` sale.
+**Opción más fácil: doble clic en `ace.bat`.** Corre todo el proyecto seguido: compila lo que falte, te pregunta el jugador y la temporada, muestra el talento del jugador (la demo), simula 1 000 000 de temporadas y abre la gráfica de Python. Al terminar te deja elegir otro jugador (`q` para salir). Necesita `gcc` (MSYS2) y Python con la opción *Add python.exe to PATH*; la primera vez instala `matplotlib` solo. También se puede pasar el jugador directo desde una terminal:
+
+```bash
+python ace.py "Barry Bonds" 2001
+```
+
+Acepta nombre, apellido o id, sin acentos (`python ace.py judge 2022`). Si hay dos jugadores con el mismo nombre, como José Bautista, elige solo al que jugó en esos años.
+
+**Solo la demo: doble clic en `demo.bat`.** Compila la demo la primera vez (busca `gcc` en `C:\msys64\ucrt64\bin`) y te pregunta el jugador y la temporada. Enter acepta lo que está entre paréntesis y `q` sale.
 
 <p align="center"><img src="docs/gif/windows_demo_bat.gif" alt="Doble clic en demo.bat" width="760"></p>
 
@@ -284,7 +298,7 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 | `ModuleNotFoundError: No module named 'matplotlib'` | falta matplotlib o no activaste `.venv` | activa `.venv` y `pip install -r requirements.txt` |
 | `No pude escribir experimentos/...` | falta la carpeta de salida | corre desde la raíz del repositorio (las carpetas vienen en git) |
 | `KeyError: 'capa'` en Python | un ejecutable viejo escribió un CSV con otro formato | vuelve a compilar y a correr el programa |
-| `θ` se ve como `╬©` | consola de Windows sin UTF-8 | usa Git Bash o `demo.bat` (los programas ya activan UTF-8) |
+| `θ` se ve como `╬©` | consola de Windows sin UTF-8 | usa Git Bash, `ace.bat` o `demo.bat` (ya activan UTF-8) |
 
 ## Estructura del repositorio
 
@@ -304,7 +318,9 @@ ace_of_diamond/
 ├── data/inputs/                player_seasons.csv · league_seasons.csv · players.csv
 ├── etl/                        de los datos de Retrosheet a data/inputs/ (opcional)
 ├── docs/                       GIF y gráficas de este README
-└── demo.bat                    la demo con doble clic en Windows
+├── ace.py                      todo en uno: compila, demo, simulación y gráfica
+├── ace.bat                     lo mismo con doble clic en Windows
+└── demo.bat                    solo la demo, con doble clic en Windows
 ```
 
 **Regenerar los datos (opcional).** `data/inputs/` ya viene listo. Para reconstruirlo desde Retrosheet hacen falta unos 1.1 GB libres (≈ 400 MB de descargas y ≈ 650 MB de base de datos SQLite) y unos minutos. Primero se descargan los datos y se arma `data/aod.sqlite`:
