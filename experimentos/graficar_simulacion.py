@@ -12,6 +12,17 @@ import sys
 import matplotlib.pyplot as plt
 
 rutas = sys.argv[1:]
+
+
+def uno_en(p, n):
+    """El p-value dicho en palabras: 1 de cada N temporadas."""
+    if p == 0:
+        return f"menos de 1 de cada {n:,} temporadas".replace(",", " ")
+    if p >= 0.5:
+        return f"{round(100 * p)} de cada 100 temporadas"
+    return f"1 de cada {round(1 / p):,} temporadas".replace(",", " ")
+
+
 fig, ejes = plt.subplots(1, len(rutas), figsize=(7 * len(rutas), 5), sharex=True, sharey=True, squeeze=False)
 for eje, ruta in zip(ejes[0], rutas):
     filas = list(csv.DictReader(open(ruta, encoding="utf-8")))
@@ -26,11 +37,13 @@ for eje, ruta in zip(ejes[0], rutas):
     real = int(f0["real"])
     if real >= 0:              # comparar con lo que de verdad pasó
         p_value = sum(c for k, c in zip(hr, temporadas) if k >= real) / n
-        eje.axvline(real, color="#1F5FA8", linestyle="--", label=f"real {real} HR · p-value = {p_value:.2e}")
+        eje.axvline(real, color="#1F5FA8", linestyle="--", label=f"real {real} HR · p-value = {p_value:.2e}\n(pasa {uno_en(p_value, n)})")
+        print(f"{f0['jugador']} {f0['temporada']}: pegó {real} HR y el modelo esperaba {media:.1f}. "
+              f"p-value = {p_value:.2e}: pasa {uno_en(p_value, n)}.")
     eje.set_title(f"Capa {f0['capa']} · {f0['jugador']} {f0['temporada']} · θ = {100 * float(f0['theta']):.2f} % · {f0['pa']} turnos")
     eje.set_xlabel("HR en la temporada")
     eje.set_ylabel("proporción de temporadas")
-    eje.legend(loc="upper left")
+    eje.legend(loc="upper center")
 
 plt.tight_layout()
 plt.show()                     # abre la gráfica en una ventana; no guarda nada

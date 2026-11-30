@@ -37,6 +37,8 @@ Para responderlo, el modelo estima el talento del jugador **solo con lo que se s
 p = \frac{\text{temporadas simuladas con } HR \ge HR_{\text{real}}}{N}, \qquad N = 10^6
 ```
 
+El p-value se lee mejor como **"1 de cada N temporadas"**: es 1 / p. Por ejemplo, p = 3.72 × 10⁻⁴ (372 de cada millón) significa que algo así pasa **1 de cada 2 688** temporadas. El programa lo muestra así al terminar la simulación.
+
 ## El modelo, capa por capa
 
 El modelo se construyó por capas. Cada capa agrega una sola idea a la anterior. Cada una vive en su propia rama del repositorio.
@@ -103,43 +105,43 @@ Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno
 
 ### 1. Un jugador con datos muy malos
 
-| Jugador | Año | Comando con el nombre | Comando con el id | HR |
-| --- | --- | --- | --- | --- |
-| Juan Pierre | 2007 | `python3 ace.py "Juan Pierre" 2007` | `python3 ace.py pierj002 2007` | 0 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
+| --- | --- | --- | --- | --- | --- |
+| Juan Pierre | 2007 | `python3 ace.py "Juan Pierre" 2007` | `python3 ace.py pierj002 2007` | 0 | 100 de cada 100 |
 
-Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero. Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
+Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero (esto pasa en 100 de cada 100 temporadas simuladas: es lo normal para él). Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
 
 ### 2. Un jugador con datos promedio
 
-| Jugador | Año | Comando con el nombre | Comando con el id | HR |
-| --- | --- | --- | --- | --- |
-| Bobby Abreu | 2008 | `python3 ace.py "Bobby Abreu" 2008` | `python3 ace.py abreb001 2008` | 20 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
+| --- | --- | --- | --- | --- | --- |
+| Bobby Abreu | 2008 | `python3 ace.py "Bobby Abreu" 2008` | `python3 ace.py abreb001 2008` | 20 | 1 de cada 4 |
 
-Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana. Es el caso normal: el modelo no se sorprende.
+Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana: eso pasa en 1 de cada 4 temporadas simuladas. Es el caso normal: el modelo no se sorprende.
 
 ### 3. Jugadores con datos extremadamente buenos
 
-Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73.
+Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73, algo que pasa en **1 de cada 2 688** temporadas simuladas.
 
-| Jugador | Año | Comando con el nombre | Comando con el id | HR |
-| --- | --- | --- | --- | --- |
-| Barry Bonds | 2001 | `python3 ace.py "Barry Bonds" 2001` | `python3 ace.py bondb001 2001` | 73 |
-| Mark McGwire | 1998 | `python3 ace.py "Mark McGwire" 1998` | `python3 ace.py mcgwm001 1998` | 70 |
-| Sammy Sosa | 1998 | `python3 ace.py "Sammy Sosa" 1998` | `python3 ace.py sosas001 1998` | 66 |
-| Mark McGwire | 1999 | `python3 ace.py "Mark McGwire" 1999` | `python3 ace.py mcgwm001 1999` | 65 |
-| Sammy Sosa | 2001 | `python3 ace.py "Sammy Sosa" 2001` | `python3 ace.py sosas001 2001` | 64 |
-| Sammy Sosa | 1999 | `python3 ace.py "Sammy Sosa" 1999` | `python3 ace.py sosas001 1999` | 63 |
-| Aaron Judge | 2022 | `python3 ace.py "Aaron Judge" 2022` | `python3 ace.py judga001 2022` | 62 |
-| Cal Raleigh | 2025 | `python3 ace.py "Cal Raleigh" 2025` | `python3 ace.py ralec001 2025` | 60 |
-| Giancarlo Stanton | 2017 | `python3 ace.py "Giancarlo Stanton" 2017` | `python3 ace.py stanm004 2017` | 59 |
-| Ryan Howard | 2006 | `python3 ace.py "Ryan Howard" 2006` | `python3 ace.py howar001 2006` | 58 |
-| Aaron Judge | 2024 | `python3 ace.py "Aaron Judge" 2024` | `python3 ace.py judga001 2024` | 58 |
-| Luis Gonzalez | 2001 | `python3 ace.py "Luis Gonzalez" 2001` | `python3 ace.py gonzl001 2001` | 57 |
-| Alex Rodriguez | 2002 | `python3 ace.py "Alex Rodriguez" 2002` | `python3 ace.py rodra001 2002` | 57 |
-| Shohei Ohtani | 2024 | `python3 ace.py "Shohei Ohtani" 2024` | `python3 ace.py ohtas001 2024` | 54 |
-| José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 |
+| Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
+| --- | --- | --- | --- | --- | --- |
+| Barry Bonds | 2001 | `python3 ace.py "Barry Bonds" 2001` | `python3 ace.py bondb001 2001` | 73 | 1 de cada 2 688 |
+| Mark McGwire | 1998 | `python3 ace.py "Mark McGwire" 1998` | `python3 ace.py mcgwm001 1998` | 70 | 1 de cada 22 |
+| Sammy Sosa | 1998 | `python3 ace.py "Sammy Sosa" 1998` | `python3 ace.py sosas001 1998` | 66 | 1 de cada 287 |
+| Mark McGwire | 1999 | `python3 ace.py "Mark McGwire" 1999` | `python3 ace.py mcgwm001 1999` | 65 | 54 de cada 100 |
+| Sammy Sosa | 2001 | `python3 ace.py "Sammy Sosa" 2001` | `python3 ace.py sosas001 2001` | 64 | 1 de cada 4 |
+| Sammy Sosa | 1999 | `python3 ace.py "Sammy Sosa" 1999` | `python3 ace.py sosas001 1999` | 63 | 1 de cada 7 |
+| Aaron Judge | 2022 | `python3 ace.py "Aaron Judge" 2022` | `python3 ace.py judga001 2022` | 62 | 1 de cada 3 289 |
+| Cal Raleigh | 2025 | `python3 ace.py "Cal Raleigh" 2025` | `python3 ace.py ralec001 2025` | 60 | 1 de cada 225 |
+| Giancarlo Stanton | 2017 | `python3 ace.py "Giancarlo Stanton" 2017` | `python3 ace.py stanm004 2017` | 59 | 1 de cada 5 |
+| Ryan Howard | 2006 | `python3 ace.py "Ryan Howard" 2006` | `python3 ace.py howar001 2006` | 58 | 1 de cada 15 |
+| Aaron Judge | 2024 | `python3 ace.py "Aaron Judge" 2024` | `python3 ace.py judga001 2024` | 58 | 1 de cada 5 |
+| Luis Gonzalez | 2001 | `python3 ace.py "Luis Gonzalez" 2001` | `python3 ace.py gonzl001 2001` | 57 | 1 de cada 11 628 |
+| Alex Rodriguez | 2002 | `python3 ace.py "Alex Rodriguez" 2002` | `python3 ace.py rodra001 2002` | 57 | 1 de cada 7 |
+| Shohei Ohtani | 2024 | `python3 ace.py "Shohei Ohtani" 2024` | `python3 ace.py ohtas001 2024` | 54 | 1 de cada 8 |
+| José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 | 1 de cada 1 000 000 |
 
-Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`. Si prefieres solo la simulación, cambia `python3 ace.py` por `./simular` (ver el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy)).
+Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. La última columna dice qué tan seguido pasa lo que el jugador de verdad pegó (el p-value, dicho en palabras): cuanto más grande el número, más raro. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`. Si prefieres solo la simulación, cambia `python3 ace.py` por `./simular` (ver el [paso 2](#2-simular-un-jugador-simular--graficar_simulacionpy)).
 
 > **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. Con `./simular` el nombre debe escribirse igual que en los datos (con acentos: `José Bautista`, no `Jose`). El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
 
@@ -280,7 +282,7 @@ python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
 
 <p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Bonds 2001 con el modelo completo" width="560"></p>
 
-*Las 1 000 000 de temporadas simuladas de Bonds 2001. Esperaba 43.9 HR (línea negra); pegó 73 (línea azul). Solo 372 de un millón llegaron a 73 o más: p = 3.72 × 10⁻⁴.*
+*Las 1 000 000 de temporadas simuladas de Bonds 2001. Esperaba 43.9 HR (línea negra); pegó 73 (línea azul). Solo 372 de un millón llegaron a 73 o más: p = 3.72 × 10⁻⁴, es decir, 1 de cada 2 688 temporadas.*
 
 > Las animaciones de terminal reproducen la salida real de los programas. Las de Windows son una recreación con esa misma salida, que es idéntica en los dos sistemas.
 
