@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-ace.py — Ace of Diamond con un solo comando: compila, muestra el talento del jugador y abre la gráfica.
+ace.py — Ace of Diamond con un solo comando: compila, simula y abre la gráfica.
 
 Para un jugador y una temporada hace, en orden:
-  1. compila demo y simular (solo si hace falta)
-  2. demo:    el talento θ del jugador, paso a paso
-  3. simular: 1 000 000 de temporadas con el modelo completo (capa 4)
-  4. abre la gráfica de esas temporadas contra los jonrones que de verdad pegó
+  1. compila simular (solo si hace falta)
+  2. simular: 1 000 000 de temporadas con el modelo completo (capa 4)
+  3. abre la gráfica de esas temporadas contra los jonrones que de verdad pegó
 
 Uso:  python ace.py "Barry Bonds" 2001        un jugador y una temporada
       python ace.py judge 2022                apellido o id; sin acentos está bien
@@ -27,11 +26,11 @@ os.chdir(RAIZ)                                   # los programas buscan data/inp
 if hasattr(sys.stdout, "reconfigure"):           # θ y los acentos también en la consola de Windows
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 EXE = ".exe" if os.name == "nt" else ""
-DEMO, SIMULAR = RAIZ / f"demo{EXE}", RAIZ / f"simular{EXE}"
+SIMULAR = RAIZ / f"simular{EXE}"
 I = ["-std=c11", "-O2", "-Iengine/include"]
 MOD = ["engine/src/data.c", "engine/src/prior.c", "engine/src/talent.c"]
 SIM = ["engine/src/rng.c", "engine/src/simulacion.c"]
-PROGRAMAS = [(DEMO, MOD + ["engine/src/demo/demo.c"]), (SIMULAR, MOD + SIM + ["engine/src/experimentos/simular.c"])]
+PROGRAMAS = [(SIMULAR, MOD + SIM + ["engine/src/experimentos/simular.c"])]
 
 
 def salir(msg, codigo=1):
@@ -116,10 +115,7 @@ def graficar(csv_ruta):
 
 
 def correr(pid, anio):
-    r = subprocess.run([str(DEMO), pid, str(anio)])
-    if r.returncode:
-        return
-    print("\n" + "─" * 70 + "\nSimulando 1 000 000 de temporadas ...")
+    print("\nSimulando 1 000 000 de temporadas ...")
     r = subprocess.run([str(SIMULAR), pid, str(anio)], capture_output=True)
     salida = r.stdout.decode("utf-8", errors="replace").strip()
     print(salida or r.stderr.decode("utf-8", errors="replace").strip())
@@ -145,7 +141,7 @@ def main():
             salir("No hay temporadas de ese jugador desde 1998.")
         correr(pid, anio)
         return
-    print("\nAce of Diamond · talento de un jugador, simulación y gráfica")
+    print("\nAce of Diamond · simulación de un jugador y gráfica")
     while True:
         q = input("\nJugador (nombre, apellido o id · Enter = Barry Bonds · q = salir): ").strip() or "Barry Bonds"
         if q.lower() in ("q", "salir"):

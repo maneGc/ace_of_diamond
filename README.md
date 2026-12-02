@@ -143,11 +143,11 @@ Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y
 
 Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. La última columna dice qué tan seguido pasa lo que el jugador de verdad pegó (el p-value, dicho en palabras): cuanto más grande el número, más raro. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`.
 
-> **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `./demo apellido`.
+> **Si el nombre no funciona, usa el id.** Con `ace.py` el nombre puede ir sin acentos o solo el apellido, y si hay dos jugadores con el mismo nombre elige al que jugó en esos años. El id es único y funciona siempre. También hay dos José Bautista en los datos (uno solo jugó en 1995–1996), por eso el de 2010 solo funciona con su id `bautj002`. Para buscar el id de cualquier jugador: `grep -i bautista data/inputs/players.csv` (en Windows, Git Bash).
 
 ## Cómo ejecutarlo
 
-El motor está en C (sin librerías externas) y las gráficas en Python. **Los datos ya vienen en el repositorio** (`data/inputs/`, 1.1 MB), así que no hace falta descargar nada más. Todo se corre con **un solo comando**, `ace.py`, que compila lo que falte, muestra el talento del jugador, simula 1 000 000 de temporadas y abre la gráfica.
+El motor está en C (sin librerías externas) y las gráficas en Python. **Los datos ya vienen en el repositorio** (`data/inputs/`, 1.1 MB), así que no hace falta descargar nada más. Todo se corre con **un solo comando**, `ace.py`, que compila lo que falte, simula 1 000 000 de temporadas y abre la gráfica.
 
 | Necesitas | Para qué | Linux (Ubuntu/Debian) | Windows |
 | --- | --- | --- | --- |
@@ -223,9 +223,8 @@ python3 ace.py "Aaron Judge" 2022
 **Qué hace, en orden:**
 
 1. **Compila** los programas en C si hace falta.
-2. **Calcula el talento θ** del jugador con el modelo completo y lo muestra paso a paso: sus tres temporadas anteriores traducidas a la época y a sus estadios (HR\*), la tasa con pesos, la Beta de la liga y la mezcla jugador + liga.
-3. **Simula 1 000 000 de temporadas** con ese talento.
-4. **Abre la gráfica** con las temporadas simuladas y los jonrones que de verdad pegó.
+2. **Calcula el talento θ** del jugador con el modelo completo (sus tres temporadas anteriores traducidas a la época y a sus estadios, con pesos, mezcladas con la liga) y **simula 1 000 000 de temporadas** con ese talento.
+3. **Abre la gráfica** con las temporadas simuladas y los jonrones que de verdad pegó.
 
 **Cómo leer el resultado.**
 
@@ -243,7 +242,7 @@ python3 ace.py "Aaron Judge" 2022
 | `… no jugó entre 2019 y 2021` | el jugador sí existe, pero no tiene temporadas en los 3 años anteriores | elige otro año (por ejemplo, un novato no tiene datos previos) |
 | `engine/src/data.c: No such file or directory` / `No such file: data/inputs/...` | estás en otra carpeta | `cd` a la carpeta `ace_of_diamond/` |
 | `ctype.h` o `math.h: No such file or directory` | a `gcc` le faltan las cabeceras de C | Linux/WSL: `sudo apt install build-essential` |
-| `engine/src/demo/demo.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
+| `engine/src/experimentos/simular.c: No such file` (y ves `main.c`, `montecarlo.c`) | es una copia vieja del proyecto | vuelve a clonar: `git clone https://github.com/maneGc/ace_of_diamond.git` |
 | `No encontré gcc` (Windows) | `ace.py` no ve el `gcc` de MSYS2 | instala MSYS2 con `mingw-w64-ucrt-x86_64-gcc`; en Git Bash, `export PATH="/c/msys64/ucrt64/bin:$PATH"` |
 | `python: command not found` (Windows) | Python no está en el PATH | usa `py`, o reinstala marcando *Add python.exe to PATH* |
 | `UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown` (no se abre la gráfica) | a Python le falta `tkinter` | Linux: `sudo apt install python3-tk` y recrea `.venv` (en WSL hace falta WSLg para que salgan las ventanas) |
@@ -263,15 +262,13 @@ ace_of_diamond/
 │       ├── talent.c            el talento θ, capas 0 a 4
 │       ├── rng.c               generador sencillo: uniforme, normal y Gamma
 │       ├── simulacion.c        Monte Carlo: θ fijo o θ ~ Beta en cada temporada
-│       ├── demo/demo.c         el talento paso a paso, en la terminal
-│       └── experimentos/       simular.c
+│       └── experimentos/       simular.c: el programa principal (talento + 1 000 000 de temporadas)
 ├── experimentos/               scripts de Python para graficar (y los CSV que escribe C)
 ├── data/inputs/                player_seasons.csv · league_seasons.csv · players.csv
 ├── etl/                        de los datos de Retrosheet a data/inputs/ (opcional)
 ├── docs/                       GIF y gráficas de este README
-├── ace.py                      todo en uno: compila, demo, simulación y gráfica
-├── ace.bat                     lo mismo con doble clic en Windows
-└── demo.bat                    solo la demo, con doble clic en Windows
+├── ace.py                      todo en uno: compila, simula y dibuja la gráfica
+└── ace.bat                     lo mismo con doble clic en Windows
 ```
 
 **Regenerar los datos (opcional).** `data/inputs/` ya viene listo. Para reconstruirlo desde Retrosheet hacen falta unos 1.1 GB libres (≈ 400 MB de descargas y ≈ 650 MB de base de datos SQLite) y unos minutos. Primero se descargan los datos y se arma `data/aod.sqlite`:

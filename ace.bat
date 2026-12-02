@@ -1,5 +1,5 @@
 @echo off
-rem ace.bat - corre todo el proyecto: compila, muestra el talento del jugador y abre la grafica.
+rem ace.bat - corre todo el proyecto: compila, simula y abre la grafica.
 rem Uso:  ace.bat                         te pregunta el jugador y la temporada
 rem       ace.bat "Barry Bonds" 2001
 rem       doble clic en el archivo tambien funciona.
