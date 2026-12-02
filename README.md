@@ -37,7 +37,7 @@ Para responderlo, el modelo estima el talento del jugador **solo con lo que se s
 p = \frac{\text{temporadas simuladas con } HR \ge HR_{\text{real}}}{N}, \qquad N = 10^6
 ```
 
-El p-value se lee mejor como **"1 de cada N temporadas"**: es 1 / p. Por ejemplo, p = 3.72 × 10⁻⁴ (372 de cada millón) significa que algo así pasa **1 de cada 2 688** temporadas. El programa lo muestra así al terminar la simulación.
+El p-value se lee mejor como **"1 de cada N temporadas"**: es 1 / p. Por ejemplo, p = 3.80 × 10⁻⁴ (380 de cada millón) significa que algo así pasa **1 de cada 2 632** temporadas. El programa lo muestra así al terminar la simulación.
 
 ## El modelo, capa por capa
 
@@ -57,7 +57,7 @@ El modelo se construyó por capas. Cada capa agrega una sola idea a la anterior.
 HR = \sum_{j=1}^{PA} Y_j, \qquad Y_j \sim \text{Bernoulli}(\theta)
 ```
 
-En C, cada turno es un número aleatorio $`u \sim U(0,1)`$: es jonrón si $`u < \theta`$. Los números salen del generador `xoshiro256**`, escrito en el proyecto, así que con la misma semilla dan exactamente lo mismo en Linux y en Windows.
+En C, cada turno es un número aleatorio $`u \sim U(0,1)`$: es jonrón si $`u < \theta`$. Los números salen de un generador congruencial lineal escrito en el proyecto (en cada paso, `estado = estado · A + C`), así que con la misma semilla dan exactamente lo mismo en Linux y en Windows.
 
 **Capa 0 · tasa cruda.** El talento es su tasa de jonrones en las tres temporadas anteriores $`t-1, t-2, t-3`$:
 
@@ -121,25 +121,25 @@ Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera 
 
 ### 3. Jugadores con datos extremadamente buenos
 
-Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73, algo que pasa en **1 de cada 2 688** temporadas simuladas.
+Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73, algo que pasa en **1 de cada 2 632** temporadas simuladas.
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
 | --- | --- | --- | --- | --- | --- |
-| Barry Bonds | 2001 | `python3 ace.py "Barry Bonds" 2001` | `python3 ace.py bondb001 2001` | 73 | 1 de cada 2 688 |
+| Barry Bonds | 2001 | `python3 ace.py "Barry Bonds" 2001` | `python3 ace.py bondb001 2001` | 73 | 1 de cada 2 632 |
 | Mark McGwire | 1998 | `python3 ace.py "Mark McGwire" 1998` | `python3 ace.py mcgwm001 1998` | 70 | 1 de cada 22 |
-| Sammy Sosa | 1998 | `python3 ace.py "Sammy Sosa" 1998` | `python3 ace.py sosas001 1998` | 66 | 1 de cada 287 |
+| Sammy Sosa | 1998 | `python3 ace.py "Sammy Sosa" 1998` | `python3 ace.py sosas001 1998` | 66 | 1 de cada 279 |
 | Mark McGwire | 1999 | `python3 ace.py "Mark McGwire" 1999` | `python3 ace.py mcgwm001 1999` | 65 | 54 de cada 100 |
 | Sammy Sosa | 2001 | `python3 ace.py "Sammy Sosa" 2001` | `python3 ace.py sosas001 2001` | 64 | 1 de cada 4 |
 | Sammy Sosa | 1999 | `python3 ace.py "Sammy Sosa" 1999` | `python3 ace.py sosas001 1999` | 63 | 1 de cada 7 |
-| Aaron Judge | 2022 | `python3 ace.py "Aaron Judge" 2022` | `python3 ace.py judga001 2022` | 62 | 1 de cada 3 289 |
-| Cal Raleigh | 2025 | `python3 ace.py "Cal Raleigh" 2025` | `python3 ace.py ralec001 2025` | 60 | 1 de cada 225 |
+| Aaron Judge | 2022 | `python3 ace.py "Aaron Judge" 2022` | `python3 ace.py judga001 2022` | 62 | 1 de cada 3 378 |
+| Cal Raleigh | 2025 | `python3 ace.py "Cal Raleigh" 2025` | `python3 ace.py ralec001 2025` | 60 | 1 de cada 227 |
 | Giancarlo Stanton | 2017 | `python3 ace.py "Giancarlo Stanton" 2017` | `python3 ace.py stanm004 2017` | 59 | 1 de cada 5 |
 | Ryan Howard | 2006 | `python3 ace.py "Ryan Howard" 2006` | `python3 ace.py howar001 2006` | 58 | 1 de cada 15 |
 | Aaron Judge | 2024 | `python3 ace.py "Aaron Judge" 2024` | `python3 ace.py judga001 2024` | 58 | 1 de cada 5 |
-| Luis Gonzalez | 2001 | `python3 ace.py "Luis Gonzalez" 2001` | `python3 ace.py gonzl001 2001` | 57 | 1 de cada 11 628 |
+| Luis Gonzalez | 2001 | `python3 ace.py "Luis Gonzalez" 2001` | `python3 ace.py gonzl001 2001` | 57 | 1 de cada 14 085 |
 | Alex Rodriguez | 2002 | `python3 ace.py "Alex Rodriguez" 2002` | `python3 ace.py rodra001 2002` | 57 | 1 de cada 7 |
 | Shohei Ohtani | 2024 | `python3 ace.py "Shohei Ohtani" 2024` | `python3 ace.py ohtas001 2024` | 54 | 1 de cada 8 |
-| José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 | 1 de cada 1 000 000 |
+| José Bautista | 2010 | `python3 ace.py "José Bautista" 2010` | `python3 ace.py bautj002 2010` | 54 | 1 de cada 333 333 |
 
 Cada comando calcula el talento con el modelo completo, simula 1 000 000 de temporadas y abre su gráfica. La última columna dice qué tan seguido pasa lo que el jugador de verdad pegó (el p-value, dicho en palabras): cuanto más grande el número, más raro. El histograma queda guardado en `experimentos/capa4/<id>_<año>.csv`.
 
@@ -233,7 +233,7 @@ python3 ace.py "Aaron Judge" 2022
 
 - La **campana** son las temporadas simuladas; la **línea negra**, el promedio (lo que el modelo esperaba: 43.9 HR).
 - La **línea azul** es lo que de verdad pegó (73 HR). Cuanto más lejos de la campana, más inusual fue.
-- La leyenda y la terminal dicen el **p-value** y qué tan seguido pasa: *"p-value = 3.72e-04: pasa 1 de cada 2 688 temporadas"*.
+- La leyenda y la terminal dicen el **p-value** y qué tan seguido pasa: *"p-value = 3.80e-04: pasa 1 de cada 2 632 temporadas"*.
 
 ## Problemas comunes
 
@@ -261,7 +261,7 @@ ace_of_diamond/
 │       ├── data.c              lee los CSV; λ de cada liga; logit y expit
 │       ├── prior.c             la Beta de la liga (método de momentos)
 │       ├── talent.c            el talento θ, capas 0 a 4
-│       ├── rng.c               xoshiro256**: uniforme, normal y Gamma
+│       ├── rng.c               generador sencillo: uniforme, normal y Gamma
 │       ├── simulacion.c        Monte Carlo: θ fijo o θ ~ Beta en cada temporada
 │       ├── demo/demo.c         el talento paso a paso, en la terminal
 │       └── experimentos/       simular.c

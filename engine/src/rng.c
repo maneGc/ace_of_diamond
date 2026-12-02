@@ -1,41 +1,28 @@
 /*
  * rng.c — Números aleatorios: uniforme U(0,1), normal N(0,1) y Gamma(k, 1).
  *
- * Generador: xoshiro256** (Blackman y Vigna), rápido y de alta calidad.
- * Semilla:   SplitMix64, que convierte un número cualquiera en los 4 valores
- *            iniciales del generador. Con la misma semilla salen los mismos
+ * Generador: congruencial lineal (LCG), el más sencillo que existe. En cada paso
+ *            el estado se multiplica por A y se le suma C:
+ *                estado = estado · A + C
+ *            Con enteros de 64 bits el resultado "da la vuelta" solo (módulo 2^64).
+ *            A y C son las constantes de Knuth (MMIX).
+ * Semilla:   es el estado inicial. Con la misma semilla salen los mismos
  *            números, así la simulación se puede repetir exactamente.
  */
 #include <math.h>
 #include "aod.h"
 
-static inline uint64_t rotl(uint64_t x, int k) { return (x << k) | (x >> (64 - k)); }
+#define LCG_A 6364136223846793005ULL
+#define LCG_C 1442695040888963407ULL
 
-static uint64_t splitmix(uint64_t *x)
+void rng_seed(Rng *r, uint64_t seed) { r->estado = seed; }
+
+/* U(0,1): avanza el estado y toma sus 53 bits de arriba (los de abajo son los más débiles) */
+double rng_uniform(Rng *r)
 {
-    uint64_t z = (*x += 0x9e3779b97f4a7c15ULL);
-    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;
-    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;
-    return z ^ (z >> 31);
+    r->estado = r->estado * LCG_A + LCG_C;
+    return (double)(r->estado >> 11) / 9007199254740992.0;      /* 2^53 */
 }
-
-void rng_seed(Rng *r, uint64_t seed)
-{
-    uint64_t x = seed;
-    for (int i = 0; i < 4; i++) r->s[i] = splitmix(&x);
-}
-
-static inline uint64_t next(Rng *r)
-{
-    uint64_t *s = r->s;
-    const uint64_t res = rotl(s[1] * 5, 7) * 9, t = s[1] << 17;
-    s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3];
-    s[2] ^= t;    s[3] = rotl(s[3], 45);
-    return res;
-}
-
-/* U(0,1): los 53 bits superiores convertidos a double */
-double rng_uniform(Rng *r) { return (double)(next(r) >> 11) * 0x1.0p-53; }
 
 /* N(0,1) por Box-Muller: con dos uniformes salen una distancia y un ángulo */
 double rng_normal(Rng *r)

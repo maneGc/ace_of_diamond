@@ -82,7 +82,7 @@ typedef struct {
 int talent_estimate(const Dataset *ds, const Player *pl, int t, int capa, Talent *out);   /* 0 = ok */
 
 /* ---------------------------------------------------------------- números aleatorios */
-typedef struct { uint64_t s[4]; } Rng;                 /* estado del generador xoshiro256** */
+typedef struct { uint64_t estado; } Rng;               /* estado del generador (congruencial lineal) */
 void   rng_seed(Rng *r, uint64_t seed);
 double rng_uniform(Rng *r);                            /* U(0,1) */
 double rng_normal(Rng *r);                             /* N(0,1) */
