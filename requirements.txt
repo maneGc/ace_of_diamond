@@ -4,3 +4,6 @@
 # matplotlib: solo para la gráfica de experimentos/graficar_simulacion.py.
 # El motor Monte Carlo está en C y se compila aparte (no se instala con pip).
 matplotlib
+#
+# La ventana de la gráfica usa tkinter, que no se instala con pip:
+#   Linux/WSL: sudo apt install python3-tk     Windows: ya viene con Python
