@@ -226,6 +226,28 @@ python3 ace.py "Aaron Judge" 2022
 2. **Calcula el talento θ** del jugador con el modelo completo (sus tres temporadas anteriores traducidas a la época y a sus estadios, con pesos, mezcladas con la liga) y **simula 1 000 000 de temporadas** con ese talento.
 3. **Abre la gráfica** con las temporadas simuladas y los jonrones que de verdad pegó.
 
+**Sin `ace.py`, paso a paso.** `ace.py` solo automatiza tres pasos, que también se pueden hacer a mano desde la carpeta del proyecto:
+
+1. Compilar (una vez, o cuando cambies algún `.c`):
+
+```bash
+gcc -std=c11 -O2 -Iengine/include engine/src/data.c engine/src/prior.c engine/src/talent.c engine/src/rng.c engine/src/simulacion.c engine/src/experimentos/simular.c -lm -o simular
+```
+
+2. Simular un jugador y una temporada (escribe el CSV en `experimentos/capa4/`):
+
+```bash
+./simular "Barry Bonds" 2001
+```
+
+3. Graficar ese CSV:
+
+```bash
+python3 experimentos/graficar_simulacion.py experimentos/capa4/bondb001_2001.csv
+```
+
+En Windows (Git Bash) es igual, con `-o simular.exe` al compilar, `./simular.exe` y `python` en lugar de `python3`. A mano, el nombre va completo y con sus acentos (`"Aaron Judge"`) o como id (`judga001`); si hay dos jugadores con el mismo nombre, como José Bautista, usa el id (`bautj002`). También se puede elegir la capa con un tercer número: `./simular "Barry Bonds" 2001 0` usa la capa 0 y escribe en `experimentos/capa0/`.
+
 **Cómo leer el resultado.**
 
 <p align="center"><img src="docs/graficas/simulacion_bonds_2001.png" alt="Bonds 2001 con el modelo completo" width="560"></p>
