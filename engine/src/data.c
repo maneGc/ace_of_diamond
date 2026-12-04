@@ -114,12 +114,9 @@ double data_lambda(const Dataset *ds, int season, char league)
     return NAN;
 }
 
-static int modo_prediccion = 0;
-void ambiente_modo_prediccion(int activo) { modo_prediccion = activo; }
-
 double ambiente(const Dataset *ds, int t, char league)
 {
-    for (int s = modo_prediccion ? t - 1 : t; s > t - 10; s--) {     /* el más reciente con datos */
+    for (int s = t; s > t - 10; s--) {                               /* el más reciente con datos */
         const double l = data_lambda(ds, s, league);
         if (!isnan(l)) return l;
     }

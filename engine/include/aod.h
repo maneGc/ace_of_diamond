@@ -40,12 +40,9 @@ void data_free(Dataset *ds);
 const Player    *data_find_player(const Dataset *ds, const char *query); /* id o "Nombre Apellido" */
 const SeasonRow *data_season(const Dataset *ds, const char *id, int season);
 double           data_lambda(const Dataset *ds, int season, char league);  /* λ = HR/PA de la liga; NAN si no hay */
-/* El ambiente λ de la liga en la temporada t que se quiere predecir (capa 3):
- *   modo análisis (por defecto): el λ real de t, si t ya tiene datos
- *   modo predicción: el λ de la temporada anterior, como si t todavía no empezara
- * Si t no tiene datos (una temporada futura), en los dos modos se usa el más reciente. */
+/* El ambiente λ de la liga en la temporada t (capa 3): el λ real de t, si t ya tiene datos.
+ * Si t no tiene datos (una temporada futura), usa el de la temporada más reciente que sí tenga. */
 double ambiente(const Dataset *ds, int t, char league);
-void   ambiente_modo_prediccion(int activo);           /* 1 = predicción, 0 = análisis */
 
 /* ---------------------------------------------------------------- utilidades */
 double logit(double p);                                /* ln(p / (1 − p)) */
