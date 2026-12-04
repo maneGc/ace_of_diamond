@@ -71,13 +71,9 @@ En C, cada turno es un número aleatorio $`u \sim U(0,1)`$: es jonrón si $`u < 
 \theta = \frac{\sum_k w_k\, HR_k}{\sum_k w_k\, PA_k}
 ```
 
-**Capa 2 · Beta (Bayes empírico).** Con pocos turnos la tasa sale absurda (15 turnos y 3 jonrones dan θ = 20 %). Por eso el jugador se mezcla con la liga: los regulares (300+ turnos) de $`t-3`$ a $`t-1`$ se resumen en una distribución Beta por el método de momentos. Su varianza observada se separa en talento y suerte:
+**Capa 2 · Beta (Bayes empírico).** Con pocos turnos la tasa sale absurda (15 turnos y 3 jonrones dan θ = 20 %). Por eso el jugador se mezcla con la liga.
 
-```math
-s^2 = v + m(1-m)\,\overline{\tfrac{1}{PA}}, \qquad n_0 = \frac{m(1-m)}{v} - 1, \qquad \alpha_0 = m\,n_0, \quad \beta_0 = (1-m)\,n_0
-```
-
-La liga cuenta como $`n_0`$ turnos imaginarios (unos 120) y se le suman los del jugador:
+La liga cuenta como $`n_0`$ turnos imaginarios (unos 120, de los cuales $`\alpha_0`$ son jonrones y $`\beta_0`$ no) y se le suman los del jugador:
 
 ```math
 \alpha = \alpha_0 + \sum_k w_k\, HR^*_k, \qquad \beta = \beta_0 + \sum_k w_k\,(PA_k - HR^*_k), \qquad \theta \sim \text{Beta}(\alpha, \beta)
