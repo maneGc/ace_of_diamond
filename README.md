@@ -107,6 +107,8 @@ Para ver cómo se comporta el modelo, pruébalo con tres tipos de jugadores: uno
 
 Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % por turno y espera unos **4 HR** (rango del 80 %: de 1 a 7). Su campana queda pegada al cero (esto pasa en 100 de cada 100 temporadas simuladas: es lo normal para él). Pegó 0, apenas por debajo del rango, porque no pegar ninguno es raro incluso para él: el modelo reconoce a un bateador que casi nunca conecta jonrones.
 
+<p align="center"><img src="docs/graficas/simulacion_pierre_2007.png" alt="Juan Pierre 2007: la línea azul (0 HR) queda dentro de la campana" width="520"></p>
+
 ### 2. Un jugador con datos promedio
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
@@ -115,9 +117,15 @@ Pierre casi no pegaba jonrones: 0 en 729 turnos. El modelo calcula θ = 0.55 % p
 
 Abreu era un bateador de poder promedio. El modelo calcula θ = 2.44 % y espera unos **17 HR** (rango del 80 %: de 11 a 23); pegó 20, justo en medio de la campana: eso pasa en 1 de cada 4 temporadas simuladas. Es el caso normal: el modelo no se sorprende.
 
+<p align="center"><img src="docs/graficas/simulacion_abreu_2008.png" alt="Abreu 2008: la línea azul (20 HR) queda en medio de la campana" width="520"></p>
+
 ### 3. Jugadores con datos extremadamente buenos
 
 Son las temporadas de más jonrones entre 1998 y 2025 (más el 50-50 de Ohtani y la de José Bautista en 2010). En casi todas pegaron bastante más de lo que el modelo esperaba, y la línea de lo real queda lejos de la campana. Por ejemplo, Bonds en 2001 esperaba unos 44 HR y pegó 73, algo que pasa en **1 de cada 2 632** temporadas simuladas.
+
+El ejemplo de José Bautista en 2010 muestra bien el contraste con los otros dos. El modelo calcula θ = 3.05 % y espera unos **21 HR**, pero pegó **54**: la línea azul queda muy lejos de la campana, y algo así pasa en **1 de cada 333 333** temporadas simuladas.
+
+<p align="center"><img src="docs/graficas/simulacion_bautista_2010.png" alt="Bautista 2010: la línea azul (54 HR) queda muy lejos de la campana" width="520"></p>
 
 | Jugador | Año | Comando con el nombre | Comando con el id | HR | Qué tan seguido pasa |
 | --- | --- | --- | --- | --- | --- |
